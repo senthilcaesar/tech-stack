@@ -3540,7 +3540,7 @@ herdr`,
           highlight:
             "Python framework for building Model Context Protocol (MCP) servers and clients: decorate a function and an agent can call it.",
           description:
-            "FastMCP is an open-source (Apache 2.0) Python framework, maintained by Prefect, for building servers and clients that speak the Model Context Protocol (MCP), the open standard that lets AI agents discover and call outside tools. You write ordinary Python functions and mark them with decorators as tools, resources or prompts; FastMCP turns them into a server that any MCP client, such as Claude or Cursor, can connect to over stdio or HTTP. It also ships a client, a CLI for running and inspecting servers, authentication, middleware and server composition.",
+            "FastMCP is the fast, Pythonic way to build MCP servers and clients. It's how developers connect AI models to their tools, data, and APIs. FastMCP 1.0 was folded into the official MCP Python SDK, and Prefect maintains the project.",
           whyPopular:
             "The MCP specification is detailed, and handling its messages, schemas and transports by hand takes a lot of boilerplate. FastMCP hides all of that behind one decorator, so a working tool server can be a few lines long. Its original high-level API was folded into the official MCP Python SDK in 2024, and the standalone project has kept adding production features since, such as OAuth with identity providers, composing several servers behind one, and in-memory testing.",
           pros: [
