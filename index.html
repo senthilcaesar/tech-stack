@@ -1756,6 +1756,45 @@
         margin-top: 2px;
       }
 
+      /* Hover: the panel lifts a pixel off the field with a faint
+         hard shadow; pressing sinks it back in. */
+      .card {
+        position: relative;
+        transition:
+          transform 160ms ease-out,
+          box-shadow 160ms ease-out;
+      }
+      @media (hover: hover) {
+        .card:hover {
+          transform: translate(-1px, -1px);
+          z-index: 1;
+          box-shadow:
+            2px 2px 0 var(--lo),
+            inset -1px -1px var(--lo-2),
+            inset 1px 1px var(--hi),
+            inset -2px -2px var(--lo),
+            inset 2px 2px var(--hi-2);
+        }
+        .card.buffered:hover {
+          box-shadow:
+            2px 2px 0 var(--lo),
+            inset 3px 0 var(--title),
+            inset -1px -1px var(--lo-2),
+            inset 1px 1px var(--hi),
+            inset -2px -2px var(--lo),
+            inset 2px 2px var(--hi-2);
+        }
+      }
+      .card:active {
+        transform: translate(0, 0);
+        transition-duration: 40ms;
+        box-shadow:
+          inset 1px 1px var(--lo-2),
+          inset -1px -1px var(--hi),
+          inset 2px 2px var(--lo),
+          inset -2px -2px var(--hi-2);
+      }
+
       footer {
         color: var(--dim);
         /* scroll runway: the last rows can be brought up to mid-screen */
@@ -2384,6 +2423,11 @@
             <span class="mark" aria-hidden="true"></span>
             <span>AI evaluation</span>
             <span class="rail-count" data-rail-count="AI Evaluation"></span>
+          </button>
+          <button class="rail-item" type="button" data-category="Microsoft">
+            <span class="mark" aria-hidden="true"></span>
+            <span>Microsoft</span>
+            <span class="rail-count" data-rail-count="Microsoft"></span>
           </button>
           <button class="rail-item" type="button" data-category="Tools">
             <span class="mark" aria-hidden="true"></span>
@@ -3658,6 +3702,204 @@ herdr`,
           ],
           code: `from datasets import Dataset\nfrom ragas import evaluate\nfrom ragas.metrics import (\n    faithfulness,\n    answer_relevance,\n    context_precision,\n    context_recall,\n)\n\n# Prepare evaluation dataset from RAG traces (e.g. traced with Langfuse)\neval_dataset = Dataset.from_dict({\n    "question": ["What is Ragas?"],\n    "answer": ["Ragas is an evaluation framework for RAG pipelines."],\n    "contexts": [["Ragas provides metric tools to evaluate RAG pipelines component-wise."]],\n    "ground_truth": ["Ragas is a framework for evaluating RAG applications."],\n})\n\n# Evaluate retrieval and generation metrics\nresults = evaluate(\n    dataset=eval_dataset,\n    metrics=[faithfulness, answer_relevance, context_precision, context_recall],\n)\n\nprint(results.to_pandas())\n# Export or stream scores to Langfuse for continuous observability`,
         },
+        {
+          id: "microsoft-iq",
+          name: "Microsoft IQ",
+          category: "Microsoft",
+          role: "Enterprise Intelligence Hub",
+          popularity: 80,
+          link: "https://learn.microsoft.com/microsoft-iq",
+          reference: "https://aka.ms/iq-series",
+          highlight:
+            "Microsoft's enterprise intelligence layer: four IQ services that ground every agent and Copilot answer in how the organization works, sells, decides and reads the web.",
+          description:
+            "Microsoft IQ is the umbrella name for the shared context layer under Microsoft's agents and Copilot. It is not one product but four that answer different questions: Work IQ knows how people work (mail, meetings, chats, documents), Fabric IQ knows the state of the business (entities, metrics and rules over OneLake data), Foundry IQ knows the organization's curated knowledge (policies and authoritative documents, retrieved with permissions), and Web IQ brings in fresh information from the public web. Each one stands alone, and an agent gets the fullest picture when it draws on all four.",
+          whyPopular:
+            "An agent that only sees its prompt guesses. Enterprises already hold the answers, but they sit in mailboxes, warehouses, SharePoint libraries and the open web, each with its own access rules. Microsoft IQ gives those sources one name, one identity model (Microsoft Entra) and MCP endpoints, so Copilot, Copilot Studio, Foundry agents and third-party agents can all be grounded the same way instead of each team wiring its own retrieval.",
+          pros: [
+            "One mental model for agent context: people and work, business data, curated knowledge and the web",
+            "Permission-aware by design: queries run under the user's Entra identity and honour Purview labels",
+            "Every IQ exposes MCP or REST, so it works with Microsoft and non-Microsoft agent frameworks",
+            "The IQs compose: a Foundry IQ knowledge base can include Work IQ, Fabric ontology and web sources",
+          ],
+          cons: [
+            "An umbrella brand, not a single SDK: each IQ has its own setup, billing and docs",
+            "Several pieces (Fabric ontology, parts of Foundry IQ) are still in preview",
+            "Deepest value assumes a Microsoft 365, Fabric and Azure estate",
+          ],
+          code: `# One retrieval call that draws on two IQs at once:\n# a Foundry IQ knowledge base with a Work IQ knowledge source.\n# pip install azure-search-documents azure-identity\nfrom azure.identity import DefaultAzureCredential\nfrom azure.search.documents.knowledgebases import KnowledgeBaseRetrievalClient\nfrom azure.search.documents.knowledgebases.models import (\n    KnowledgeBaseRetrievalRequest,\n    KnowledgeRetrievalSemanticIntent,\n    WorkIQKnowledgeSourceParams,\n)\n\nrequest = KnowledgeBaseRetrievalRequest(\n    intents=[KnowledgeRetrievalSemanticIntent(search="Find my project status.")],\n    knowledge_source_params=[\n        WorkIQKnowledgeSourceParams(\n            knowledge_source_name="my-workiq-ks",\n            include_references=True,\n        )\n    ],\n    include_activity=True,\n)\n\nwith KnowledgeBaseRetrievalClient(\n    "https://<search-service>.search.windows.net",\n    DefaultAzureCredential(),\n    knowledge_base_name="my-kb",\n) as client:\n    # The user's token lets Work IQ return only what they may see\n    response = client.retrieve(\n        request, query_work_iq_source_authorization="<user-assertion>"\n    )\n\nprint(response)`,
+        },
+        {
+          id: "work-iq",
+          name: "Work IQ",
+          category: "Microsoft",
+          role: "Microsoft 365 Work Context for Agents",
+          popularity: 82,
+          link: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/workiq-overview",
+          reference: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq-api-overview",
+          repo: "https://github.com/microsoft/work-iq-mcp",
+          highlight:
+            "CLI, MCP server and APIs that let an AI assistant ask questions of your Microsoft 365 mail, meetings, files, Teams chats and people.",
+          description:
+            "Work IQ is the part of Microsoft IQ that understands how people work. It reads the signals Microsoft 365 Copilot already sees (emails, calendar, documents, Teams messages, people and business-application data) and answers natural-language questions over them. Developers reach it as an npm CLI (workiq ask), as a local MCP server for coding assistants such as GitHub Copilot, or through REST and A2A APIs; it also plugs into Copilot Studio and Foundry agents. It went generally available on 16 June 2026.",
+          whyPopular:
+            "The reason behind a piece of code usually lives in a meeting or an email thread, not in the repo. Work IQ lets a coding assistant fetch that context itself (\"what did Sarah require for the portal login?\") instead of a developer pasting it in. Because it inherits Microsoft 365 Copilot's protections, it only returns what the signed-in user can already see and stores nothing.",
+          pros: [
+            "One npx command turns it into an MCP server for VS Code, GitHub Copilot CLI and other MCP clients",
+            "Covers mail, meetings, documents, Teams, people and Dynamics/Power Platform data",
+            "Respects existing Microsoft 365 permissions and keeps no copy of the data",
+            "Also available as REST and agent-to-agent (A2A) APIs, and inside Copilot Studio and Foundry",
+          ],
+          cons: [
+            "Needs tenant admin consent for its Entra app before anyone can use it",
+            "Billed in Copilot Credits through a Copilot Studio usage plan tied to an Azure subscription",
+            "Proprietary; the GitHub repo is for issues and feedback, not source code",
+          ],
+          code: `# npm install -g @microsoft/workiq   (Node.js required)\nworkiq accept-eula\n\n# Ask from the terminal\nworkiq ask -q "What requirements did Sarah share about the portal login?"\n\n# Or run it as an MCP server for a coding assistant\nnpx -y @microsoft/workiq mcp\n\n# MCP client config (e.g. VS Code):\n# {\n#   "workiq": {\n#     "command": "npx",\n#     "args": ["-y", "@microsoft/workiq", "mcp"],\n#     "tools": ["*"]\n#   }\n# }`,
+        },
+        {
+          id: "fabric-iq",
+          name: "Fabric IQ",
+          category: "Microsoft",
+          role: "Business Semantics Layer for Agents",
+          popularity: 78,
+          link: "https://learn.microsoft.com/fabric/iq/overview",
+          reference: "https://learn.microsoft.com/fabric/iq/get-started-with-fabric-iq",
+          highlight:
+            "Microsoft Fabric workload that lifts OneLake data into business language (ontologies, semantic models, graphs) so agents reason about Customers and Shipments, not tables.",
+          description:
+            "Fabric IQ is the part of Microsoft IQ that knows the state of the business. It is a workload inside Microsoft Fabric built on three layers: unified data in OneLake, business intelligence from Power BI semantic models, and operational intelligence from ontologies (preview), where you declare entity types such as Customer or Asset, their relationships and rules once. Around those sit items for graph queries, planning, data agents that answer questions about one domain, and operations agents that watch live data and recommend actions. Agents reach it through an MCP endpoint, Foundry, Copilot Studio or Microsoft 365 Copilot.",
+          whyPopular:
+            "Data is stored as tables and columns, but questions are asked in business terms, and someone has to translate. Without that layer an AI agent guesses which column means 'active customer'. Fabric IQ makes the translation a shared, governed asset: define a concept once and every report, notebook and agent reads it the same way, and can follow links such as Order to Shipment to Sensor to explain an outcome.",
+          pros: [
+            "Ontologies can be generated from Power BI semantic models already in production",
+            "Graph traversal across business entities for impact and root-cause questions",
+            "Data agents and operations agents publish to Microsoft 365, Foundry, Copilot Studio and custom apps",
+            "Hosted MCP server lets any MCP client query Fabric IQ directly",
+          ],
+          cons: [
+            "Requires Microsoft Fabric and data in (or shortcut into) OneLake",
+            "Ontology, graph and the IQ workload are still in preview",
+            "Modelling an ontology is real design work that needs domain experts",
+          ],
+          code: `// npm install @azure/ai-projects @azure/identity\n// Attach Fabric IQ to a Foundry agent through a toolbox.\nconst { DefaultAzureCredential } = require("@azure/identity");\nconst { AIProjectClient } = require("@azure/ai-projects");\n\nconst projectEndpoint = process.env.FOUNDRY_PROJECT_ENDPOINT;\n\nasync function main() {\n  const project = new AIProjectClient(projectEndpoint, new DefaultAzureCredential());\n\n  const toolbox = await project.toolboxes.createVersion(\n    "fabric-iq-toolbox",\n    [\n      {\n        type: "fabric_iq_preview",\n        project_connection_id: process.env.FABRIC_IQ_PROJECT_CONNECTION_ID,\n        server_label: "fabric-iq",\n        server_url: process.env.FABRIC_IQ_SERVER_URL,\n      },\n    ],\n    { description: "Toolbox with the Fabric IQ tool" },\n  );\n\n  // Any agent can now call Fabric IQ through this MCP URL\n  console.log(\n    projectEndpoint + "/toolboxes/" + toolbox.name +\n      "/versions/" + toolbox.version + "/mcp?api-version=v1",\n  );\n}\n\nmain();\n\n// Or point an MCP client straight at the hosted server:\n// { "type": "http", "url": "https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq" }`,
+        },
+        {
+          id: "foundry-iq",
+          name: "Foundry IQ",
+          category: "Microsoft",
+          role: "Agentic Knowledge Retrieval",
+          popularity: 85,
+          link: "https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq",
+          reference: "https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect",
+          highlight:
+            "Azure AI Search, renamed: permission-aware knowledge bases that plan queries, search many sources in parallel and return cited answers to agents.",
+          description:
+            "Foundry IQ is the part of Microsoft IQ that holds the organization's curated knowledge, and the new name for Azure AI Search. You build a knowledge base from knowledge sources (Blob Storage, SharePoint, OneLake, search indexes, Work IQ, Fabric ontologies, MCP servers or the web). When an agent asks a question, agentic retrieval uses an LLM to break it into sub-queries, runs them in parallel, reranks the results and returns extractive passages or a synthesized answer with citations, enforcing each user's access rights. Several agents can share one knowledge base, through REST, the Azure SDKs or an MCP endpoint.",
+          whyPopular:
+            "Classic RAG sends one query to one index and hopes. Real questions are compound and the answers are scattered across stores with different permissions. Foundry IQ moves that plumbing (chunking, embeddings, query planning, ACL sync, citations) into a managed service, so an agent built in Foundry, Copilot Studio, Agent Framework or plain code gets the same grounded, permission-trimmed answer.",
+          pros: [
+            "Agentic retrieval: query decomposition, parallel hybrid search and semantic reranking in one call",
+            "Many knowledge sources behind one knowledge base, shared across agents",
+            "Document-level security: ACL sync, Purview labels and per-user Entra identity at query time",
+            "Exposed as an MCP tool, so Foundry Agent Service and Copilot Studio agents connect without glue code",
+            "Free tier and free agentic-retrieval tokens for proofs of concept",
+          ],
+          cons: [
+            "Feature availability depends on the REST API version; several features are still preview",
+            "Query planning adds LLM cost and latency on top of search",
+            "Private networking must be set up separately for each dependency, not just the agent link",
+          ],
+          code: `# pip install azure-search-documents azure-identity\nfrom azure.identity import DefaultAzureCredential\nfrom azure.search.documents.knowledgebases import KnowledgeBaseRetrievalClient\nfrom azure.search.documents.knowledgebases.models import (\n    KnowledgeBaseMessage,\n    KnowledgeBaseMessageTextContent,\n    KnowledgeBaseRetrievalRequest,\n    KnowledgeRetrievalLowReasoningEffort,\n)\n\nclient = KnowledgeBaseRetrievalClient(\n    endpoint="https://<search-service>.search.windows.net",\n    credential=DefaultAzureCredential(),\n    knowledge_base_name="policies-kb",\n)\n\nrequest = KnowledgeBaseRetrievalRequest(\n    messages=[\n        KnowledgeBaseMessage(\n            role="user",\n            content=[KnowledgeBaseMessageTextContent(text="Which policy applies to returns?")],\n        )\n    ],\n    retrieval_reasoning_effort=KnowledgeRetrievalLowReasoningEffort(),\n    output_mode="answerSynthesis",  # or "extractiveData"\n)\n\nresult = client.retrieve(retrieval_request=request)\nprint(result)\n\n# Agents can call the same knowledge base over MCP:\n#   {search-endpoint}/knowledgebases/policies-kb/mcp?api-version=2026-11-01-preview`,
+        },
+        {
+          id: "web-iq",
+          name: "Web IQ",
+          category: "Microsoft",
+          role: "Web Search & Grounding APIs",
+          popularity: 80,
+          link: "https://learn.microsoft.com/web-iq/overview",
+          reference: "https://learn.microsoft.com/web-iq/get-started/quickstart",
+          highlight:
+            "AI-native web search and grounding APIs (the index behind Copilot and ChatGPT) that return ranked, citation-ready passages over REST or MCP.",
+          description:
+            "Web IQ is the part of Microsoft IQ that brings in the public web. It is a set of APIs (Web Search, News, Images, Videos, Places, Browse for a known URL, and Auto, which picks the sources itself and returns typed evidence with citations) served from api.microsoft.ai. Results come back as JSON with titles, URLs, query-focused passages and timestamps, ready to drop into a model's context window. It is not a model and does not write the answer; your LLM does. SDKs exist for Python, TypeScript, Rust, Java and .NET, and the same tools are available over MCP.",
+          whyPopular:
+            "Models know nothing after their training cut-off, and general search APIs were built for people clicking links, not for filling a context window. Web IQ is built for agents: Microsoft's November 2026 benchmarks put its P95 latency at 154 ms, about twice as fast as the next service tested, with higher grounding quality per token. It is model-agnostic and MCP-native, so it is not tied to Azure OpenAI.",
+          pros: [
+            "Passages are selected for the query, so fewer tokens reach the model",
+            "Browse with live-crawl fallback extracts passages from a specific URL",
+            "Auto endpoint chooses sources and returns evidence with result-scoped citations",
+            "REST, MCP and official SDKs in five languages; works with any LLM",
+            "SafeSearch strict by default and site include/exclude scopes per app",
+          ],
+          cons: [
+            "Requires a paid Azure subscription; free trials and Azure credits don't work",
+            "Default rate limit of 15 queries per second per AppID",
+            "Retrieved pages are untrusted input; prompt-injection defence is left to your app",
+            "Full-document formats and Commerce APIs need extra access",
+          ],
+          code: `# pip install webiq==1.2.1   (Python 3.11+)\nimport os\nfrom webiq import WebIQClient\nfrom webiq.types import ContentFormat\n\nwith WebIQClient(api_key=os.environ["WEBIQ_API_KEY"]) as client:\n    results = client.web.search(\n        "latest developments in retrieval augmented generation",\n        max_results=10,\n        content_format=ContentFormat.passage,  # query-focused passages\n        max_length=3000,\n    )\n    for r in results.webResults or []:\n        print(r.title, r.url)\n\n    # Evidence with citations, sources chosen for you\n    evidence = client.auto.search(\n        "What changed in EU AI Act guidance this month?",\n        max_citations=5,\n        timeout=60.0,\n    )\n    for item in evidence.results or []:\n        print(item.evidence, [c.url for c in item.citations or []])`,
+        },
+        {
+          id: "agent-365",
+          name: "Microsoft Agent 365",
+          category: "Microsoft",
+          role: "Agent Control Plane & Governance",
+          popularity: 84,
+          link: "https://learn.microsoft.com/microsoft-agent-365/overview",
+          reference: "https://learn.microsoft.com/microsoft-agent-365/developer/agent-365-sdk",
+          repo: "https://github.com/microsoft/Agent365-python",
+          highlight:
+            "One control plane to register, govern, secure and cost-track every AI agent in the organization, Microsoft-built or not.",
+          description:
+            "Microsoft Agent 365 is a Microsoft 365 service that gives IT, security and business teams one view of all the agents in a tenant. It rests on four pillars: management (an agent registry and Agent Map in the Microsoft 365 admin center), governance (owners, approvals, policy templates, Purview audit), security (Entra agent identities, Purview data protection, Defender threat detection, one-click blocking) and business value (usage and Copilot Credit spend per agent). Agents from Foundry, Copilot Studio and Agent Builder join automatically; others join through registry sync or the Agent 365 SDK and CLI, which add identity, notifications and governed MCP tools to an agent you already built.",
+          whyPopular:
+            "Agents are spreading the way shadow IT once did: built on many platforms, owned by nobody, holding access no one reviewed. Agent 365 treats each agent like an employee, with an identity, an owner, a permission set and an audit trail, and reuses the Entra, Purview and Defender controls companies already run. It reached general availability in May 2026 and is included in Microsoft 365 E7.",
+          pros: [
+            "Single registry covering Microsoft, partner and in-house agents, including Bedrock and Vertex AI via registry sync",
+            "Entra-backed agent identities, so access is granted and revoked like a user's",
+            "Admin-approved MCP servers for Mail, Calendar, SharePoint and Teams, plus bring-your-own MCP",
+            "Cost management in Copilot Credits with spending limits per user and group",
+            "SDK for Python, .NET and Node.js works alongside LangChain, Agent Framework, OpenAI or Claude Agent SDKs",
+          ],
+          cons: [
+            "Per-user licence; works best with Microsoft 365 E5 as a prerequisite",
+            "The SDK doesn't build or host agents; you still need a framework and a runtime",
+            "Easy to confuse with the separate Microsoft 365 Agents SDK",
+            "Observability moved from the original SDK to the Microsoft OpenTelemetry Distro",
+          ],
+          code: `# pip install microsoft-agents-a365-tooling \\\n#   microsoft-agents-a365-tooling-extensions-azureaifoundry\n# Give an existing Foundry agent the MCP tools an admin approved in Agent 365.\nfrom microsoft.agents.a365.tooling import McpToolServerConfigurationService\nfrom microsoft.agents.a365.tooling.extensions.azureaifoundry import (\n    McpToolRegistrationService,\n)\n\nasync def wire_up(project_client, agent_id, agentic_app_id, token):\n    # Which governed MCP servers (Mail, Calendar, SharePoint...) may this agent use?\n    config = McpToolServerConfigurationService()\n    servers = await config.list_tool_servers(agentic_app_id, token)\n    print(servers)\n\n    # Register them on the agent; calls go through the Agent 365 tooling gateway\n    McpToolRegistrationService().add_tool_servers_to_agent(\n        project_client, agent_id, token\n    )\n\n# Scaffold, deploy and publish with the Agent 365 CLI (a365).`,
+        },
+        {
+          id: "agent-framework",
+          name: "Microsoft Agent Framework",
+          category: "Microsoft",
+          role: "Agent & Multi-Agent Workflow SDK",
+          popularity: 90,
+          link: "https://learn.microsoft.com/agent-framework/overview/",
+          reference: "https://learn.microsoft.com/agent-framework/concepts/workflows/",
+          repo: "https://github.com/microsoft/agent-framework",
+          highlight:
+            "Open-source SDK for Python, .NET and Go that succeeds Semantic Kernel and AutoGen: build agents, then wire them into graph-based workflows.",
+          description:
+            "Microsoft Agent Framework is an open-source SDK for building AI agents and multi-agent systems in Python and .NET, with Go in public preview. It has four parts: agents that call an LLM, tools and MCP servers; a batteries-included harness agent for long tasks (planning, todos, context compaction, file access, memory); workflows, which connect agents and functions along explicit graph-based paths with checkpointing and human-in-the-loop steps; and integrations with model providers (Foundry, Azure OpenAI, OpenAI, Anthropic, Ollama and more), vector stores, middleware and UI frameworks. It is built by the Semantic Kernel and AutoGen teams as the successor to both.",
+          whyPopular:
+            "Microsoft had two agent SDKs pulling in different directions: AutoGen was easy for multi-agent experiments, Semantic Kernel was solid for enterprise apps. Agent Framework merges AutoGen's simple abstractions with Semantic Kernel's sessions, type safety, middleware and telemetry, and adds workflows for when an LLM shouldn't decide the control flow. It is model-agnostic and is the default way to write code-first agents for Foundry Agent Service.",
+          pros: [
+            "Same concepts in Python and .NET, with Go in preview",
+            "Graph workflows give explicit, checkpointed control over multi-agent execution",
+            "Any workflow can be wrapped as an agent and reused inside larger systems",
+            "Works with many model providers, not only Azure, and speaks MCP for tools",
+            "Migration guides from Semantic Kernel and AutoGen",
+          ],
+          cons: [
+            "Young API that has already had breaking changes (e.g. the typed-options upgrade)",
+            "Go port lacks declarative agents, CodeAct and functional workflows",
+            "Richest hosting, evaluation and observability story assumes Azure and Foundry",
+          ],
+          code: `# pip install agent-framework\nimport asyncio\nimport os\nfrom typing import Annotated\n\nfrom agent_framework import Agent\nfrom agent_framework.foundry import FoundryChatClient\nfrom azure.identity import AzureCliCredential\n\ndef get_weather(city: Annotated[str, "City name"]) -> str:\n    """Get the current weather for a city."""\n    return f"It is sunny and 22°C in {city}."\n\nagent = Agent(\n    client=FoundryChatClient(\n        project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],\n        model=os.environ["FOUNDRY_MODEL"],\n        credential=AzureCliCredential(),\n    ),\n    name="WeatherAgent",\n    instructions="You are a helpful assistant.",\n    tools=[get_weather],\n)\n\nasync def main():\n    result = await agent.run("Should I bring an umbrella in Bengaluru?")\n    print(result.text)\n\nasyncio.run(main())`,
+        },
       ];
 
       /* =========================================================
@@ -3729,6 +3971,7 @@ herdr`,
         if (category === "AI Context") return "CX";
         if (category === "AI Memory Layer") return "AI";
         if (category === "AI Evaluation") return "EV";
+        if (category === "Microsoft") return "MS";
         if (category === "Visualization") return "VZ";
         if (category === "Testing") return "TE";
         if (category === "Tools") return "TL";
@@ -3764,7 +4007,7 @@ herdr`,
       function langOf(item) {
         if (item.id === "postgresql") return "sql";
         if (["nextjs", "zustand", "material-ui"].includes(item.id)) return "ts";
-        if (["ghostty", "herdr", "ccstatusline", "ngrok", "archify"].includes(item.id)) return "sh";
+        if (["ghostty", "herdr", "ccstatusline", "ngrok", "archify", "work-iq"].includes(item.id)) return "sh";
         if (
           /^from\s+[\w.]+\s+import\s/m.test(item.code) ||
           /^import\s+[\w.]+\s*$/m.test(item.code) ||
@@ -4044,6 +4287,9 @@ herdr`,
           "AI Evaluation": techStack.filter(
             (i) => i.category === "AI Evaluation",
           ).length,
+          Microsoft: techStack.filter(
+            (i) => i.category === "Microsoft",
+          ).length,
           Tools: techStack.filter((i) => i.category === "Tools").length,
           Visualization: techStack.filter(
             (i) => i.category === "Visualization",
@@ -4068,6 +4314,7 @@ herdr`,
           "AI Context": "ai-context",
           "AI Memory Layer": "ai-memory",
           "AI Evaluation": "ai-eval",
+          Microsoft: "microsoft",
           Tools: "tools",
           Visualization: "visualization",
           Testing: "testing",
