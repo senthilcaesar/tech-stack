@@ -858,6 +858,52 @@
         width: min(1180px, 98vw);
       }
 
+      /* Resize grip on the pane's left edge: drag left to widen the
+         pane, drag right to shrink it; double-click toggles between
+         full width and the default. */
+      .pane-grip {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -6px;
+        width: 12px;
+        z-index: 2;
+        cursor: ew-resize;
+        touch-action: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pane-grip::before {
+        content: "";
+        width: 4px;
+        height: 44px;
+        background: radial-gradient(circle, var(--dim) 1px, transparent 1.5px)
+          0 0 / 4px 6px;
+        opacity: 0.7;
+      }
+      .pane-grip:hover::before,
+      .pane-grip:focus-visible::before,
+      .pane.resizing .pane-grip::before {
+        opacity: 1;
+        background-image: radial-gradient(
+          circle,
+          var(--accent) 1.3px,
+          transparent 1.8px
+        );
+      }
+      .pane-grip:focus-visible {
+        outline: 1px dotted var(--accent);
+        outline-offset: -2px;
+      }
+      .pane.resizing {
+        transition: none;
+      }
+      body.pane-resizing {
+        cursor: ew-resize;
+        user-select: none;
+      }
+
       .pane-bar {
         display: flex;
         align-items: center;
@@ -964,6 +1010,30 @@
       }
       .man-item.del .g {
         color: var(--del);
+      }
+      /* An entry's diagram: shown on white so dark themes keep it legible;
+         the image links to the full-size file. */
+      .man-fig {
+        margin: 0;
+      }
+      .man-fig a {
+        display: block;
+        border: 1px solid var(--rule-2);
+        background: #fff;
+        padding: 6px;
+      }
+      .man-sec .man-fig a {
+        border-bottom-color: var(--rule-2);
+      }
+      .man-fig img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .man-fig figcaption {
+        margin-top: 6px;
+        font-size: 13px;
+        color: var(--dim);
       }
 
       /* code */
@@ -2012,6 +2082,121 @@
         opacity: 0.7;
       }
 
+      /* ---------- larger reading type: sidebar and main window ---------- */
+      .rail-item {
+        font-size: 15.5px;
+        line-height: 1.35;
+        padding: 7px 10px;
+      }
+      .rail-nav {
+        gap: 3px;
+      }
+      /* a faint tint of the selection blue under the pointer; the
+         selected item keeps its solid blue */
+      @media (hover: hover) {
+        .rail-item {
+          transition: background-color 120ms ease-out;
+        }
+        .rail-item:hover {
+          background: color-mix(in srgb, var(--sel) 14%, transparent);
+        }
+      }
+      .rail-label {
+        padding-bottom: 10px;
+      }
+      .rail-label,
+      .rail-count {
+        font-size: 14.5px;
+      }
+      .main {
+        font-size: 15.5px;
+      }
+      .main-head h2 {
+        font-size: 16px;
+      }
+      .main-head .sub,
+      .toggle-btn,
+      thead th,
+      .cat,
+      .cat-full,
+      .card-top .n {
+        font-size: 14.5px;
+      }
+      .op {
+        font-size: 15.5px;
+      }
+      .card h3 {
+        font-size: 17px;
+      }
+      .card p {
+        font-size: 15.5px;
+      }
+
+      /* detail panel (the slide-in window) */
+      .pane-body {
+        font-size: 16px;
+      }
+      /* empty run-out after the last section, so it can be scrolled up
+         to the middle of the screen instead of sitting at the bottom */
+      .pane-body::after {
+        content: "";
+        display: block;
+        height: 45vh;
+      }
+      .pane-bar .t {
+        font-size: 15px;
+      }
+      .pane-close {
+        font-size: 14px;
+      }
+      .man-sec > h4,
+      .hunk > h4 {
+        font-size: 15px;
+      }
+      .man-sec > div,
+      .an-verdict p,
+      .an-layer dd {
+        font-size: 16.5px;
+      }
+      .man-sec .lead {
+        font-size: 19.5px;
+      }
+      .man-fig figcaption,
+      .code-head,
+      .code-copy,
+      .an-score .l,
+      .an-verdict .st,
+      .an-layer dt small {
+        font-size: 14px;
+      }
+      .cl {
+        font-size: 15px;
+      }
+      .matrix th.rowhead {
+        font-size: 15px;
+      }
+      .matrix h3 {
+        font-size: 16.5px;
+      }
+      .an-verdict h3 {
+        font-size: 20px;
+      }
+
+      /* the same breathing room as the sidebar: taller table rows,
+         wider gutters between cards and more padding inside them */
+      td {
+        padding: 9px 10px;
+        line-height: 1.5;
+      }
+      .cards {
+        gap: 10px;
+        padding: 10px;
+      }
+      .card {
+        padding: 14px 16px 12px;
+        gap: 10px;
+      }
+
       /* ---------- responsive ------------------------------------ */
 
       /* hover motion only where there is a real pointer; on touch
@@ -2207,7 +2392,7 @@
         td.name {
           grid-area: name;
           white-space: normal;
-          font-size: 15px;
+          font-size: 16.5px;
         }
         tbody td:nth-child(3) {
           grid-area: cat;
@@ -2279,7 +2464,10 @@
           right: 0;
           bottom: 0;
           left: 0;
-          width: auto;
+          width: auto !important;
+        }
+        .pane-grip {
+          display: none;
         }
         .pane-close {
           padding: 3px 10px;
@@ -2419,6 +2607,11 @@
             <span>AI memory</span>
             <span class="rail-count" data-rail-count="AI Memory Layer"></span>
           </button>
+          <button class="rail-item" type="button" data-category="RAG">
+            <span class="mark" aria-hidden="true"></span>
+            <span>RAG</span>
+            <span class="rail-count" data-rail-count="RAG"></span>
+          </button>
           <button class="rail-item" type="button" data-category="AI Evaluation">
             <span class="mark" aria-hidden="true"></span>
             <span>AI evaluation</span>
@@ -2522,6 +2715,15 @@
       aria-labelledby="pane-title"
       aria-hidden="true"
     >
+      <div
+        class="pane-grip"
+        id="pane-grip"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize panel"
+        tabindex="0"
+        title="Drag to resize · double-click to toggle full width"
+      ></div>
       <div class="pane-bar">
         <span class="t" id="pane-title">detail</span>
         <button class="pane-close" id="pane-close" type="button">esc &times;</button>
@@ -2586,7 +2788,7 @@
           name: "Vite 8",
           category: "Frontend Tooling",
           role: "Bundler & Dev Server",
-          popularity: 90,
+          popularity: 94,
           link: "https://vite.dev",
           highlight: "Extremely fast development server and build tool.",
           description:
@@ -2656,7 +2858,7 @@
           name: "Framer Motion",
           category: "Frontend Styling",
           role: "Animation Library",
-          popularity: 87,
+          popularity: 89,
           link: "https://framer.com/motion",
           highlight:
             "Interactive and production-ready layout/interaction animations.",
@@ -2680,7 +2882,7 @@
           name: "Chakra UI",
           category: "Frontend Styling",
           role: "Accessible UI Components",
-          popularity: 82,
+          popularity: 78,
           link: "https://chakra-ui.com",
           highlight:
             "Modular and accessible component library for fast styling.",
@@ -2704,7 +2906,7 @@
           name: "Material UI",
           category: "Frontend Styling",
           role: "React UI Library",
-          popularity: 92,
+          popularity: 89,
           link: "https://mui.com",
           highlight:
             "Comprehensive React UI component library implementing Google's Material Design.",
@@ -2752,7 +2954,7 @@
           name: "Lucide React",
           category: "Frontend Tooling",
           role: "Vector Icons",
-          popularity: 91,
+          popularity: 92,
           link: "https://lucide.dev",
           highlight: "Beautiful, clean, SVG-based icons for React components.",
           description:
@@ -2774,7 +2976,7 @@
           name: "Node.js",
           category: "Backend",
           role: "JavaScript Runtime",
-          popularity: 94,
+          popularity: 96,
           link: "https://nodejs.org",
           highlight:
             "Event-driven, asynchronous JavaScript runtime for backend execution.",
@@ -2798,7 +3000,7 @@
           name: "NestJS",
           category: "Backend",
           role: "Enterprise Node Framework",
-          popularity: 89,
+          popularity: 85,
           link: "https://nestjs.com",
           highlight:
             "Architecture-first enterprise Node.js framework (TypeScript native).",
@@ -2870,7 +3072,7 @@
           name: "PostgreSQL",
           category: "Database",
           role: "Relational Database",
-          popularity: 93,
+          popularity: 97,
           link: "https://www.postgresql.org",
           highlight:
             "Object-relational database with high extensibility and SQL support.",
@@ -2894,7 +3096,7 @@
           name: "MongoDB",
           category: "Database",
           role: "NoSQL Document Database",
-          popularity: 89,
+          popularity: 86,
           link: "https://www.mongodb.com",
           highlight:
             "Flexible document database using dynamic JSON-like schemas.",
@@ -2918,7 +3120,7 @@
           name: "Redis",
           category: "Database",
           role: "In-Memory Cache Store",
-          popularity: 92,
+          popularity: 91,
           link: "https://redis.io",
           highlight: "Sub-millisecond latency key-value caching database.",
           description:
@@ -2965,7 +3167,7 @@
           name: "Ghostty",
           category: "Tools",
           role: "Terminal Emulator",
-          popularity: 88,
+          popularity: 82,
           link: "https://ghostty.org/",
           highlight: "Fast, native terminal emulator with a polished developer experience.",
           description:
@@ -2999,7 +3201,7 @@ cursor-style-blink = true`,
           name: "Herdr",
           category: "Tools",
           role: "Agent Runtime",
-          popularity: 86,
+          popularity: 63,
           link: "https://herdr.dev/",
           highlight: "Persistent runtime for coding agents and the terminals they work in.",
           description:
@@ -3030,7 +3232,7 @@ herdr`,
           name: "ccstatusline",
           category: "Tools",
           role: "Claude Code Statusline Customizer",
-          popularity: 89,
+          popularity: 58,
           link: "https://github.com/sirmalloc/ccstatusline",
           highlight:
             "Customizable statusline for Claude Code CLI with powerline support, themes, and real-time metrics.",
@@ -3055,7 +3257,7 @@ herdr`,
           name: "ngrok",
           category: "Tools",
           role: "Secure Tunneling & Ingress Platform",
-          popularity: 94,
+          popularity: 91,
           link: "https://ngrok.com/",
           highlight:
             "Expose local dev servers and APIs securely to the public internet with instant HTTPS tunnels.",
@@ -3080,7 +3282,7 @@ herdr`,
           name: "Archify",
           category: "Visualization",
           role: "Interactive Architecture & Diagram Skill",
-          popularity: 91,
+          popularity: 62,
           link: "https://github.com/tt-a1i/archify",
           highlight:
             "Agent skill for generating interactive, animated architecture and workflow diagrams in standalone HTML.",
@@ -3105,7 +3307,7 @@ herdr`,
           name: "Locust",
           category: "Testing",
           role: "Load & Performance Testing",
-          popularity: 90,
+          popularity: 88,
           link: "https://locust.io/",
           highlight:
             "Open-source load testing tool where user behaviour is defined in plain Python code.",
@@ -3155,7 +3357,7 @@ herdr`,
           name: "Semgrep",
           category: "Testing",
           role: "Static Analysis (SAST)",
-          popularity: 85,
+          popularity: 87,
           link: "https://semgrep.dev/",
           highlight:
             "Fast, open-source static analysis with rules that look like the code you are searching for.",
@@ -3180,7 +3382,7 @@ herdr`,
           name: "Gitleaks",
           category: "Testing",
           role: "Secrets Scanning",
-          popularity: 84,
+          popularity: 87,
           link: "https://github.com/gitleaks/gitleaks",
           highlight:
             "Open-source scanner that detects hardcoded passwords, API keys and tokens in git repos and files.",
@@ -3205,7 +3407,7 @@ herdr`,
           name: "CodeQL",
           category: "Testing",
           role: "Semantic Code Analysis",
-          popularity: 86,
+          popularity: 88,
           link: "https://github.com/github/codeql",
           highlight:
             "GitHub's semantic code analysis engine that treats code as data and finds vulnerabilities with queries.",
@@ -3231,7 +3433,7 @@ herdr`,
           name: "PyMuPDF + PaddleOCR",
           category: "Data Extraction",
           role: "PDF Extraction",
-          popularity: 90,
+          popularity: 91,
           link: "https://pymupdf.readthedocs.io",
           highlight:
             "PDF → PyMuPDF (text extraction), PaddleOCR (OCR fallback for scanned pages).",
@@ -3255,7 +3457,7 @@ herdr`,
           name: "pdfplumber + pytesseract",
           category: "Data Extraction",
           role: "PDF Extraction (Alternative)",
-          popularity: 85,
+          popularity: 87,
           link: "https://github.com/jsvine/pdfplumber",
           highlight:
             "PDF → pdfplumber (text extraction), pdf2image + pytesseract (OCR fallback).",
@@ -3279,7 +3481,7 @@ herdr`,
           name: "pandoc + python-docx",
           category: "Data Extraction",
           role: "DOCX Extraction",
-          popularity: 82,
+          popularity: 90,
           link: "https://python-docx.readthedocs.io",
           highlight:
             "DOCX → pandoc (format conversion), python-docx (structured access).",
@@ -3303,7 +3505,7 @@ herdr`,
           name: "MarkItDown + python-pptx",
           category: "Data Extraction",
           role: "PPT/PPTX Extraction",
-          popularity: 80,
+          popularity: 86,
           link: "https://github.com/microsoft/markitdown",
           highlight:
             "PPT/PPTX → MarkItDown (Markdown conversion), python-pptx (slide object access).",
@@ -3327,7 +3529,7 @@ herdr`,
           name: "openpyxl",
           category: "Data Extraction",
           role: "XLSX Extraction",
-          popularity: 88,
+          popularity: 94,
           link: "https://openpyxl.readthedocs.io",
           highlight:
             "XLSX → openpyxl for reading and writing modern Excel workbooks.",
@@ -3351,7 +3553,7 @@ herdr`,
           name: "xlrd",
           category: "Data Extraction",
           role: "XLS (Legacy) Extraction",
-          popularity: 65,
+          popularity: 72,
           link: "https://xlrd.readthedocs.io",
           highlight:
             "XLS → xlrd for reading legacy binary Excel (.xls) workbooks.",
@@ -3375,7 +3577,7 @@ herdr`,
           name: "Base64 Encoding",
           category: "Data Extraction",
           role: "PNG/JPG Handling",
-          popularity: 78,
+          popularity: 90,
           link: "https://docs.python.org/3/library/base64.html",
           highlight:
             "PNG/JPG → Base64 encoding for embedding images in APIs and LLM prompts.",
@@ -3399,7 +3601,7 @@ herdr`,
           name: "Standard Library Reader",
           category: "Data Extraction",
           role: "TXT/MD Reading",
-          popularity: 90,
+          popularity: 97,
           link: "https://docs.python.org/3/library/functions.html#open",
           highlight:
             "TXT/MD → Python's built-in file reader; no dependencies required.",
@@ -3423,7 +3625,7 @@ herdr`,
           name: "mammoth",
           category: "Data Extraction",
           role: "DOCX Extraction (HTML → Markdown)",
-          popularity: 76,
+          popularity: 80,
           link: "https://github.com/mwilliamson/python-mammoth",
           highlight:
             "DOCX → mammoth (docx → HTML), then converted to Markdown.",
@@ -3447,7 +3649,7 @@ herdr`,
           name: "pdfminer.six + pdfplumber",
           category: "Data Extraction",
           role: "PDF Extraction (Layout-Aware)",
-          popularity: 83,
+          popularity: 87,
           link: "https://github.com/pdfminer/pdfminer.six",
           highlight:
             "PDF → pdfminer.six (low-level text/layout parsing), pdfplumber (table extraction built on top).",
@@ -3471,8 +3673,14 @@ herdr`,
           name: "Docling",
           category: "Data Extraction",
           role: "Document Extraction & Parsing",
-          popularity: 92,
+          popularity: 82,
           link: "https://docling-project.github.io/docling/",
+          figure: {
+            src: "assets/docling-pipeline.png",
+            alt: "Docling architecture: audio goes through the ASR pipeline, PDFs and images through the VLM or standard PDF pipeline (parse pages, OCR, layout analysis, table structure), and markup formats (Markdown, HTML, XML, AsciiDoc, DOCX, PPTX, XLSX) through the programmatic pipeline. Every pipeline assembles a DoclingDocument, which is enriched and then used to export JSON, Markdown, HTML or figures, create datasets, or chunk for RAG.",
+            caption:
+              "Each input type has its own pipeline; all of them assemble one DoclingDocument, which is enriched and then exported, turned into datasets or chunked for RAG.",
+          },
           highlight:
             "Documents (PDF, DOCX, PPTX, XLSX, images)",
           description:
@@ -3496,7 +3704,7 @@ herdr`,
           name: "Cohere Parse",
           category: "Data Extraction",
           role: "Multimodal Data Parsing",
-          popularity: 80,
+          popularity: 58,
           link: "https://cohere.com/parse",
           highlight:
             "Vision parsing model that turns documents, tables and images into structured, grounded Markdown.",
@@ -3549,7 +3757,7 @@ herdr`,
           name: "LangChain",
           category: "AI Agents",
           role: "Agent Framework & Model Interface",
-          popularity: 95,
+          popularity: 93,
           link: "https://www.langchain.com/",
           reference: "https://docs.langchain.com/oss/python/langchain/overview",
           highlight:
@@ -3607,7 +3815,7 @@ herdr`,
           name: "Mem0",
           category: "AI Memory Layer",
           role: "Universal Memory Layer for AI Agents",
-          popularity: 94,
+          popularity: 84,
           link: "https://github.com/mem0ai/mem0",
           highlight:
             "Universal memory layer for AI Agents, assistants, and personalized applications.",
@@ -3631,7 +3839,7 @@ herdr`,
           name: "Hindsight",
           category: "AI Memory Layer",
           role: "Agent Memory System That Learns",
-          popularity: 96,
+          popularity: 72,
           link: "https://github.com/vectorize-io/hindsight",
           highlight:
             "Biomimetic agent memory system — agents that learn over time, not just remember",
@@ -3652,11 +3860,41 @@ herdr`,
           code: `from hindsight_client import Hindsight\n\nclient = Hindsight(base_url="http://localhost:8888")\n\n# Retain: store information into agent memory\nclient.retain(\n    bank_id="my-bank",\n    content="Alice got promoted to senior engineer",\n    context="career update",\n)\n\n# Recall: retrieve relevant memories (semantic + keyword + graph + temporal)\nresults = client.recall(bank_id="my-bank", query="What does Alice do?")\nprint(results)\n\n# Reflect: deep analysis — form new connections between memories\nresponse = client.reflect(bank_id="my-bank", query="What should I know about Alice?")`,
         },
         {
+          id: "openrag",
+          name: "OpenRAG",
+          category: "RAG",
+          role: "Packaged RAG Platform",
+          popularity: 58,
+          link: "https://www.openr.ag/",
+          reference: "https://docs.openr.ag/quickstart",
+          repo: "https://github.com/langflow-ai/openrag",
+          highlight:
+            "IBM's open-source RAG distribution: Langflow, OpenSearch and Docling packaged as one platform you start with a single command.",
+          description:
+            "OpenRAG is an open-source (Apache 2.0) Retrieval-Augmented Generation platform from the Langflow team at IBM. It bundles three projects into one install: Docling parses documents, OpenSearch stores the vectors and runs semantic search, and Langflow runs the ingestion and retrieval flows, which you can open and edit in its drag-and-drop builder. A FastAPI backend and a Next.js chat UI sit on top, and the platform exposes a REST API, Python and TypeScript SDKs, and a built-in MCP server so agents can query the knowledge base.",
+          whyPopular:
+            "A working RAG stack usually means wiring a parser, a vector store, an embedding model, a retriever and a chat front end by hand, then keeping them in step. OpenRAG ships that whole stack pre-assembled: one uvx command pulls the containers and starts the services, and you change the pipeline in Langflow instead of in glue code. Because each part is an established open-source project, teams can grow it into production without swapping components.",
+          pros: [
+            "One command (uvx openrag) installs and starts the full stack in Docker or Podman",
+            "Docling handles messy real-world documents, including tables and layout",
+            "Ingestion and retrieval flows are editable visually in Langflow, with re-ranking and agentic workflows",
+            "OpenSearch gives hybrid and semantic search that scales to enterprise volumes",
+            "Python and TypeScript SDKs, a REST API and a built-in MCP server at /mcp",
+          ],
+          cons: [
+            "Young project: no confirmed stable release yet, and APIs may still shift",
+            "Needs Docker or Podman and Python 3.13; Windows requires WSL",
+            "Runs several heavy services (OpenSearch, Langflow), so it uses far more memory than a library-only RAG setup",
+            "The quickstart assumes OpenAI; other model providers need the longer install path",
+          ],
+          code: `# Start the platform (installs dependencies, incl. Docker/Podman, as needed)\n#   mkdir openrag-workspace && cd openrag-workspace\n#   uvx --python 3.13 openrag\n\n# pip install openrag-sdk\nimport asyncio\nfrom openrag_sdk import OpenRAGClient\n\nasync def main():\n    async with OpenRAGClient() as client:\n        response = await client.chat.create(message="What is RAG?")\n        print(response.response)\n\nif __name__ == "__main__":\n    asyncio.run(main())`,
+        },
+        {
           id: "serpapi",
           name: "SerpApi",
           category: "Search APIs",
           role: "Real-Time Search Engine Results API",
-          popularity: 85,
+          popularity: 83,
           link: "https://serpapi.com/",
           highlight:
             "Query \u2192 SerpApi (proxy, CAPTCHA and parsing handled) \u2192 structured JSON SERP data.",
@@ -3680,7 +3918,7 @@ herdr`,
           name: "Ragas",
           category: "AI Evaluation",
           role: "RAG & LLM Evaluation Framework",
-          popularity: 93,
+          popularity: 80,
           link: "https://docs.ragas.io/en/latest/",
           reference:
             "https://langfuse.com/resources/engineering/evaluation-of-rag-with-ragas",
@@ -3707,7 +3945,7 @@ herdr`,
           name: "Microsoft IQ",
           category: "Microsoft",
           role: "Enterprise Intelligence Hub",
-          popularity: 80,
+          popularity: 64,
           link: "https://learn.microsoft.com/microsoft-iq",
           reference: "https://aka.ms/iq-series",
           highlight:
@@ -3734,7 +3972,7 @@ herdr`,
           name: "Work IQ",
           category: "Microsoft",
           role: "Microsoft 365 Work Context for Agents",
-          popularity: 82,
+          popularity: 72,
           link: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/workiq-overview",
           reference: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq-api-overview",
           repo: "https://github.com/microsoft/work-iq-mcp",
@@ -3762,7 +4000,7 @@ herdr`,
           name: "Fabric IQ",
           category: "Microsoft",
           role: "Business Semantics Layer for Agents",
-          popularity: 78,
+          popularity: 65,
           link: "https://learn.microsoft.com/fabric/iq/overview",
           reference: "https://learn.microsoft.com/fabric/iq/get-started-with-fabric-iq",
           highlight:
@@ -3789,7 +4027,7 @@ herdr`,
           name: "Foundry IQ",
           category: "Microsoft",
           role: "Agentic Knowledge Retrieval",
-          popularity: 85,
+          popularity: 78,
           link: "https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq",
           reference: "https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect",
           highlight:
@@ -3817,7 +4055,7 @@ herdr`,
           name: "Web IQ",
           category: "Microsoft",
           role: "Web Search & Grounding APIs",
-          popularity: 80,
+          popularity: 60,
           link: "https://learn.microsoft.com/web-iq/overview",
           reference: "https://learn.microsoft.com/web-iq/get-started/quickstart",
           highlight:
@@ -3846,7 +4084,7 @@ herdr`,
           name: "Microsoft Agent 365",
           category: "Microsoft",
           role: "Agent Control Plane & Governance",
-          popularity: 84,
+          popularity: 74,
           link: "https://learn.microsoft.com/microsoft-agent-365/overview",
           reference: "https://learn.microsoft.com/microsoft-agent-365/developer/agent-365-sdk",
           repo: "https://github.com/microsoft/Agent365-python",
@@ -3876,7 +4114,7 @@ herdr`,
           name: "Microsoft Agent Framework",
           category: "Microsoft",
           role: "Agent & Multi-Agent Workflow SDK",
-          popularity: 90,
+          popularity: 80,
           link: "https://learn.microsoft.com/agent-framework/overview/",
           reference: "https://learn.microsoft.com/agent-framework/concepts/workflows/",
           repo: "https://github.com/microsoft/agent-framework",
@@ -3930,6 +4168,7 @@ herdr`,
         pane: $("pane"),
         paneTitle: $("pane-title"),
         paneBody: $("pane-body"),
+        paneGrip: $("pane-grip"),
         scrim: $("scrim"),
         toasts: $("toasts"),
       };
@@ -3970,6 +4209,7 @@ herdr`,
         if (category === "AI Agents") return "AG";
         if (category === "AI Context") return "CX";
         if (category === "AI Memory Layer") return "AI";
+        if (category === "RAG") return "RG";
         if (category === "AI Evaluation") return "EV";
         if (category === "Microsoft") return "MS";
         if (category === "Visualization") return "VZ";
@@ -4284,6 +4524,9 @@ herdr`,
           "AI Memory Layer": techStack.filter(
             (i) => i.category === "AI Memory Layer",
           ).length,
+          RAG: techStack.filter(
+            (i) => i.category === "RAG",
+          ).length,
           "AI Evaluation": techStack.filter(
             (i) => i.category === "AI Evaluation",
           ).length,
@@ -4313,6 +4556,7 @@ herdr`,
           "AI Agents": "ai-agents",
           "AI Context": "ai-context",
           "AI Memory Layer": "ai-memory",
+          RAG: "rag",
           "AI Evaluation": "ai-eval",
           Microsoft: "microsoft",
           Tools: "tools",
@@ -4377,6 +4621,7 @@ herdr`,
         els.paneBody.innerHTML = html;
         els.paneBody.scrollTop = 0;
         els.pane.classList.toggle("pane-wide", !!wide);
+        applyPaneWidth();
         els.pane.classList.add("open");
         els.pane.setAttribute("aria-hidden", "false");
         els.scrim.classList.add("open");
@@ -4392,6 +4637,89 @@ herdr`,
         els.scrim.classList.remove("open");
         setMode("NORMAL");
       }
+
+      /* ---------- pane resize ---------------------------------- */
+
+      // Each pane size (normal, wide) remembers its own width.
+      const PANE_MIN = 360;
+      const paneWidthKey = () =>
+        "paneWidth:" +
+        (els.pane.classList.contains("pane-wide") ? "wide" : "normal");
+      const paneMax = () => Math.max(PANE_MIN, window.innerWidth - 24);
+      const clampPane = (w) =>
+        Math.round(Math.min(paneMax(), Math.max(PANE_MIN, w)));
+
+      function setPaneWidth(w, save) {
+        const px = clampPane(w);
+        els.pane.style.width = px + "px";
+        els.paneGrip.setAttribute("aria-valuenow", px);
+        if (save) localStorage.setItem(paneWidthKey(), px);
+      }
+
+      function applyPaneWidth() {
+        const saved = Number(localStorage.getItem(paneWidthKey()));
+        els.paneGrip.setAttribute("aria-valuemin", PANE_MIN);
+        els.paneGrip.setAttribute("aria-valuemax", paneMax());
+        if (saved) setPaneWidth(saved, false);
+        else els.pane.style.width = "";
+      }
+
+      function resetPaneWidth() {
+        localStorage.removeItem(paneWidthKey());
+        els.pane.style.width = "";
+      }
+
+      els.paneGrip.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        const startX = e.clientX;
+        const startW = els.pane.getBoundingClientRect().width;
+        els.paneGrip.setPointerCapture(e.pointerId);
+        els.pane.classList.add("resizing");
+        document.body.classList.add("pane-resizing");
+
+        const move = (ev) => setPaneWidth(startW + (startX - ev.clientX), false);
+        const end = () => {
+          els.paneGrip.removeEventListener("pointermove", move);
+          els.paneGrip.removeEventListener("pointerup", end);
+          els.paneGrip.removeEventListener("pointercancel", end);
+          els.pane.classList.remove("resizing");
+          document.body.classList.remove("pane-resizing");
+          setPaneWidth(els.pane.getBoundingClientRect().width, true);
+        };
+        els.paneGrip.addEventListener("pointermove", move);
+        els.paneGrip.addEventListener("pointerup", end);
+        els.paneGrip.addEventListener("pointercancel", end);
+      });
+
+      // Double-click: expand to full width, or back to the default.
+      els.paneGrip.addEventListener("dblclick", () => {
+        const w = els.pane.getBoundingClientRect().width;
+        if (w >= paneMax() - 2) resetPaneWidth();
+        else setPaneWidth(paneMax(), true);
+      });
+
+      // Keyboard: Left widens, Right shrinks, Home = full, End = narrowest.
+      els.paneGrip.addEventListener("keydown", (e) => {
+        const w = els.pane.getBoundingClientRect().width;
+        const step = e.shiftKey ? 120 : 40;
+        const next = {
+          ArrowLeft: w + step,
+          ArrowRight: w - step,
+          Home: paneMax(),
+          End: PANE_MIN,
+        }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setPaneWidth(next, true);
+      });
+
+      // Keep a saved width inside the window when the window shrinks.
+      window.addEventListener("resize", () => {
+        if (els.pane.style.width)
+          setPaneWidth(els.pane.getBoundingClientRect().width, false);
+      });
 
       /* ---------- man page ------------------------------------- */
 
@@ -4428,6 +4756,22 @@ herdr`,
           ) +
           manSection("SYNOPSIS", '<p class="lead">' + esc(item.highlight) + "</p>") +
           manSection("DESCRIPTION", "<p>" + esc(item.description) + "</p>") +
+          (item.figure
+            ? manSection(
+                "ARCHITECTURE",
+                '<figure class="man-fig"><a href="' +
+                  esc(item.figure.src) +
+                  '" target="_blank" rel="noopener noreferrer"><img src="' +
+                  esc(item.figure.src) +
+                  '" alt="' +
+                  esc(item.figure.alt) +
+                  '" loading="lazy"></a>' +
+                  (item.figure.caption
+                    ? "<figcaption>" + esc(item.figure.caption) + "</figcaption>"
+                    : "") +
+                  "</figure>",
+              )
+            : "") +
           manSection(
             "ADOPTION",
             '<p style="margin-bottom:8px">' +
