@@ -25,7 +25,7 @@
 
     <style>
       /* ==========================================================
-         StackSync — minimalist developer console
+         TechStackIndex500 — minimalist developer console
          One token layer. No radius, no shadow, no gradient.
          Colour appears in exactly one place: a diff (add / del).
          Selection is expressed by inversion, the way a cursor is.
@@ -2021,6 +2021,12 @@
       .diff-note {
         padding: 6px 10px;
       }
+      /* code boxes: a faint hairline in place of the sunken bevel */
+      .code {
+        border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+        box-shadow: 4px 4px 6px -2px rgba(0, 0, 0, 0.25);
+        padding: 0;
+      }
       .code-head,
       .hunk > h4 {
         background: var(--face);
@@ -2851,7 +2857,7 @@
             "Can result in long, messy class strings in React files",
             "Requires team training to familiarize with utility abbreviation rules",
           ],
-          code: `<div class="max-w-md mx-auto bg-slate-900 rounded-xl overflow-hidden md:max-w-2xl border border-slate-800">\n  <div class="md:flex">\n    <div class="p-8">\n      <div class="uppercase tracking-wide text-sm text-indigo-500 font-semibold">Tailwind Utility</div>\n      <h2 class="block mt-1 text-lg leading-tight font-medium text-white">Rapid Styling</h2>\n      <p class="mt-2 text-slate-400">Class composition drives lightweight designs.</p>\n    </div>\n  </div>\n</div>`,
+          code: `<div class="max-w-md mx-auto bg-slate-900 rounded-xl\n    overflow-hidden md:max-w-2xl border border-slate-800">\n  <div class="md:flex">\n    <div class="p-8">\n      <div class="uppercase tracking-wide text-sm\n          text-indigo-500 font-semibold">Tailwind Utility</div>\n      <h2 class="block mt-1 text-lg leading-tight\n          font-medium text-white">Rapid Styling</h2>\n      <p class="mt-2 text-slate-400">\n        Class composition drives lightweight designs.\n      </p>\n    </div>\n  </div>\n</div>`,
         },
         {
           id: "framer-motion",
@@ -2875,7 +2881,7 @@
             "Increases bundle script payload sizing slightly",
             "Can degrade render performance on budget devices if overused",
           ],
-          code: `import { motion } from 'framer-motion';\n\nexport const InteractiveCard = () => (\n  <motion.div\n    initial={{ opacity: 0, y: 20 }}\n    animate={{ opacity: 1, y: 0 }}\n    whileHover={{ scale: 1.05, shadow: "0px 10px 30px rgba(0,0,0,0.5)" }}\n    whileTap={{ scale: 0.98 }}\n    transition={{ type: "spring", stiffness: 300 }}\n    className="p-6 bg-slate-800 rounded-lg cursor-pointer"\n  >\n    <h3>Hover / Click Me!</h3>\n  </motion.div>\n);`,
+          code: `import { motion } from 'framer-motion';\n\nexport const InteractiveCard = () => (\n  <motion.div\n    initial={{ opacity: 0, y: 20 }}\n    animate={{ opacity: 1, y: 0 }}\n    whileHover={{\n      scale: 1.05,\n      shadow: "0px 10px 30px rgba(0,0,0,0.5)",\n    }}\n    whileTap={{ scale: 0.98 }}\n    transition={{ type: "spring", stiffness: 300 }}\n    className="p-6 bg-slate-800 rounded-lg cursor-pointer"\n  >\n    <h3>Hover / Click Me!</h3>\n  </motion.div>\n);`,
         },
         {
           id: "chakra-ui",
@@ -2899,7 +2905,7 @@
             "Bundle loading overhead from CSS-in-JS style injection",
             "Customizing strict pre-baked layouts can occasionally feel limiting",
           ],
-          code: `import { Box, Heading, Button, Flex, useColorMode } from '@chakra-ui/react';\n\nfunction ToggleThemeCard() {\n  const { colorMode, toggleColorMode } = useColorMode();\n  \n  return (\n    <Box p={6} bg={colorMode === 'dark' ? 'gray.800' : 'white'} borderRadius="lg">\n      <Heading size="md">Theme Configurator</Heading>\n      <Button onClick={toggleColorMode} mt={4} colorScheme="indigo">\n        Toggle {colorMode === 'light' ? 'Dark' : 'Light'}\n      </Button>\n    </Box>\n  );\n}`,
+          code: `import {\n  Box, Heading, Button, Flex, useColorMode,\n} from '@chakra-ui/react';\n\nfunction ToggleThemeCard() {\n  const { colorMode, toggleColorMode } = useColorMode();\n  \n  return (\n    <Box\n      p={6}\n      bg={colorMode === 'dark' ? 'gray.800' : 'white'}\n      borderRadius="lg"\n    >\n      <Heading size="md">Theme Configurator</Heading>\n      <Button\n        onClick={toggleColorMode}\n        mt={4}\n        colorScheme="indigo"\n      >\n        Toggle {colorMode === 'light' ? 'Dark' : 'Light'}\n      </Button>\n    </Box>\n  );\n}`,
         },
         {
           id: "material-ui",
@@ -2923,7 +2929,7 @@
             "Larger bundle footprint compared to minimal utility-first styling libraries",
             "Customizing components away from default Material Design specifications requires extensive theme overrides",
           ],
-          code: `import React from 'react';\nimport { Button, Card, CardContent, Typography, Stack } from '@mui/material';\nimport SendIcon from '@mui/icons-material/Send';\n\nexport function ActionCard() {\n  return (\n    <Card sx={{ maxWidth: 360, p: 2, bgcolor: 'background.paper', borderRadius: 2, boxShadow: 3 }}>\n      <CardContent>\n        <Typography variant="h5" component="div" fontWeight="bold" gutterBottom>\n          Material UI\n        </Typography>\n        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>\n          Build responsive, enterprise-grade interfaces with pre-built React components.\n        </Typography>\n        <Stack direction="row" spacing={2}>\n          <Button variant="contained" color="primary" endIcon={<SendIcon />}>\n            Submit\n          </Button>\n          <Button variant="outlined" color="secondary">\n            Cancel\n          </Button>\n        </Stack>\n      </CardContent>\n    </Card>\n  );\n}`,
+          code: `import React from 'react';\nimport {\n  Button, Card, CardContent, Typography, Stack,\n} from '@mui/material';\nimport SendIcon from '@mui/icons-material/Send';\n\nexport function ActionCard() {\n  return (\n    <Card\n      sx={{\n        maxWidth: 360,\n        p: 2,\n        bgcolor: 'background.paper',\n        borderRadius: 2,\n        boxShadow: 3,\n      }}\n    >\n      <CardContent>\n        <Typography\n          variant="h5"\n          component="div"\n          fontWeight="bold"\n          gutterBottom\n        >\n          Material UI\n        </Typography>\n        <Typography\n          variant="body2"\n          color="text.secondary"\n          sx={{ mb: 2 }}\n        >\n          Build responsive, enterprise-grade interfaces with\n          pre-built React components.\n        </Typography>\n        <Stack direction="row" spacing={2}>\n          <Button\n            variant="contained"\n            color="primary"\n            endIcon={<SendIcon />}\n          >\n            Submit\n          </Button>\n          <Button variant="outlined" color="secondary">\n            Cancel\n          </Button>\n        </Stack>\n      </CardContent>\n    </Card>\n  );\n}`,
         },
         {
           id: "threejs",
@@ -2947,7 +2953,7 @@
             "High GPU and battery consumption on mobile devices if 3D assets are unoptimized",
             "Requires foundational understanding of 3D math (vectors, matrices, lighting shaders)",
           ],
-          code: `import * as THREE from 'three';\n\n// 1. Initialize Scene, Camera, and Renderer\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\n// 2. Add Directional Lighting & 3D Cube Mesh\nconst light = new THREE.DirectionalLight(0xffffff, 1);\nlight.position.set(2, 2, 5);\nscene.add(light);\n\nconst geometry = new THREE.BoxGeometry(1, 1, 1);\nconst material = new THREE.MeshStandardMaterial({ color: 0xca9ee6, roughness: 0.3 });\nconst cube = new THREE.Mesh(geometry, material);\nscene.add(cube);\n\ncamera.position.z = 4;\n\n// 3. Animation Render Loop\nfunction animate() {\n  requestAnimationFrame(animate);\n  cube.rotation.x += 0.01;\n  cube.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\nanimate();`,
+          code: `import * as THREE from 'three';\n\n// 1. Initialize Scene, Camera, and Renderer\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(\n  75, window.innerWidth / window.innerHeight, 0.1, 1000\n);\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\n// 2. Add Directional Lighting & 3D Cube Mesh\nconst light = new THREE.DirectionalLight(0xffffff, 1);\nlight.position.set(2, 2, 5);\nscene.add(light);\n\nconst geometry = new THREE.BoxGeometry(1, 1, 1);\nconst material = new THREE.MeshStandardMaterial({\n  color: 0xca9ee6,\n  roughness: 0.3,\n});\nconst cube = new THREE.Mesh(geometry, material);\nscene.add(cube);\n\ncamera.position.z = 4;\n\n// 3. Animation Render Loop\nfunction animate() {\n  requestAnimationFrame(animate);\n  cube.rotation.x += 0.01;\n  cube.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\nanimate();`,
         },
         {
           id: "lucide-react",
@@ -2969,7 +2975,7 @@
           cons: [
             "Limited to wireframe line structures (not suitable for complex multi-color designs)",
           ],
-          code: `import { Activity, ShieldCheck, Database, Terminal } from 'lucide-react';\n\nexport function DashboardHeader() {\n  return (\n    <header className="flex gap-4 p-4 text-white bg-slate-900">\n      <Activity className="text-cyan-400 animate-pulse" />\n      <ShieldCheck className="text-emerald-400" />\n      <Database className="text-purple-400" />\n      <Terminal className="text-rose-400" />\n    </header>\n  );\n}`,
+          code: `import {\n  Activity, ShieldCheck, Database, Terminal,\n} from 'lucide-react';\n\nexport function DashboardHeader() {\n  return (\n    <header className="flex gap-4 p-4 text-white bg-slate-900">\n      <Activity className="text-cyan-400 animate-pulse" />\n      <ShieldCheck className="text-emerald-400" />\n      <Database className="text-purple-400" />\n      <Terminal className="text-rose-400" />\n    </header>\n  );\n}`,
         },
         {
           id: "nodejs",
@@ -2993,7 +2999,7 @@
             "Single-threaded design can struggle with high-CPU calculations",
             "NPM dependency trees can grow bloated, introducing security updates",
           ],
-          code: `// Express.js backend API using Node.js runtime\nimport express from 'express';\nconst app = express();\nconst PORT = process.env.PORT || 4000;\n\napp.use(express.json());\n\napp.get('/api/health', (req, res) => {\n  res.status(200).json({ status: 'OK', uptime: process.uptime() });\n});\n\napp.listen(PORT, () => {\n  console.log(\`Server is executing on port \${PORT}\`);\n});`,
+          code: `// Express.js backend API using Node.js runtime\nimport express from 'express';\nconst app = express();\nconst PORT = process.env.PORT || 4000;\n\napp.use(express.json());\n\napp.get('/api/health', (req, res) => {\n  res.status(200).json({\n    status: 'OK',\n    uptime: process.uptime(),\n  });\n});\n\napp.listen(PORT, () => {\n  console.log(\`Server is executing on port \${PORT}\`);\n});`,
         },
         {
           id: "nestjs",
@@ -3041,7 +3047,7 @@
             "Lack of enforced structure can lead to inconsistent codebases at scale",
             "No built-in TypeScript support or dependency injection like NestJS",
           ],
-          code: `// Express.js backend API using Node.js runtime\nimport express from 'express';\nconst app = express();\nconst PORT = process.env.PORT || 4000;\n\napp.use(express.json());\n\napp.get('/api/health', (req, res) => {\n  res.status(200).json({ status: 'OK', uptime: process.uptime() });\n});\n\napp.listen(PORT, () => {\n  console.log(\`Server is executing on port \${PORT}\`);\n});`,
+          code: `// Express.js backend API using Node.js runtime\nimport express from 'express';\nconst app = express();\nconst PORT = process.env.PORT || 4000;\n\napp.use(express.json());\n\napp.get('/api/health', (req, res) => {\n  res.status(200).json({\n    status: 'OK',\n    uptime: process.uptime(),\n  });\n});\n\napp.listen(PORT, () => {\n  console.log(\`Server is executing on port \${PORT}\`);\n});`,
         },
         {
           id: "fastapi",
@@ -3065,7 +3071,7 @@
             "Python ecosystem package management can feel less streamlined than Node's NPM",
             "Synchronous database drivers require careful async wrapper configuration",
           ],
-          code: `# main.py\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI(title="StackSync AI Endpoint")\n\nclass PredictRequest(BaseModel):\n    prompt: str\n    max_tokens: int = 100\n\n@app.post("/predict")\nasync def run_prediction(request: PredictRequest):\n    if not request.prompt:\n        raise HTTPException(status_code=400, detail="Prompt is empty")\n    # Dynamic AI inference simulation\n    return {"result": f"Generated tokens for: {request.prompt}", "status": "success"}`,
+          code: `# main.py\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI(title="TechStackIndex500 AI Endpoint")\n\nclass PredictRequest(BaseModel):\n    prompt: str\n    max_tokens: int = 100\n\n@app.post("/predict")\nasync def run_prediction(request: PredictRequest):\n    if not request.prompt:\n        raise HTTPException(\n            status_code=400, detail="Prompt is empty"\n        )\n    # Dynamic AI inference simulation\n    return {\n        "result": f"Generated tokens for: {request.prompt}",\n        "status": "success",\n    }`,
         },
         {
           id: "postgresql",
@@ -3089,7 +3095,7 @@
             "Requires careful performance configuration for highly continuous write volumes",
             "Horizontal clustering and master-slave setups are complex to maintain",
           ],
-          code: `-- Initialize pgvector and query embeddings\nCREATE EXTENSION IF NOT EXISTS pgvector;\n\nCREATE TABLE app_embeddings (\n  id SERIAL PRIMARY KEY,\n  tech_name VARCHAR(50),\n  embedding vector(1536) -- Stores OpenAI text-embedding-3 vectors\n);\n\n-- Find closest tech matching query vector\nSELECT tech_name, 1 - (embedding <=> '[0.012,-0.023,...]') AS similarity\nFROM app_embeddings\nORDER BY similarity DESC\nLIMIT 3;`,
+          code: `-- Initialize pgvector and query embeddings\nCREATE EXTENSION IF NOT EXISTS pgvector;\n\nCREATE TABLE app_embeddings (\n  id SERIAL PRIMARY KEY,\n  tech_name VARCHAR(50),\n  -- Stores OpenAI text-embedding-3 vectors\n  embedding vector(1536)\n);\n\n-- Find closest tech matching query vector\nSELECT tech_name,\n       1 - (embedding <=> '[0.012,-0.023,...]') AS similarity\nFROM app_embeddings\nORDER BY similarity DESC\nLIMIT 3;`,
         },
         {
           id: "mongodb",
@@ -3136,7 +3142,7 @@
             "Limited by total size of available physical RAM memory",
             "Requires secondary persistence strategies for long-term durable records",
           ],
-          code: `// Querying and writing cache values in Redis\nimport { createClient } from 'redis';\nconst client = createClient();\nawait client.connect();\n\n// Write profile cache with a 1-hour expiration limit\nawait client.setEx('user:profile:1001', 3600, JSON.stringify(userData));\n\n// Fetch direct cache profile\nconst cacheVal = await client.get('user:profile:1001');`,
+          code: `// Querying and writing cache values in Redis\nimport { createClient } from 'redis';\nconst client = createClient();\nawait client.connect();\n\n// Write profile cache with a 1-hour expiration limit\nawait client.setEx(\n  'user:profile:1001', 3600, JSON.stringify(userData)\n);\n\n// Fetch direct cache profile\nconst cacheVal = await client.get('user:profile:1001');`,
         },
         {
           id: "apis",
@@ -3160,7 +3166,7 @@
             "Increases network security exposure without strict gateway validation rules",
             "Requires careful version tracking to avoid breaking running clients",
           ],
-          code: `// Example GraphQL Schema definitions\ntype TechItem {\n  id: ID!\n  name: String!\n  category: String!\n  popularity: Int!\n}\n\ntype Query {\n  getTechItems(category: String): [TechItem]!\n  getTechById(id: ID!): TechItem\n}\n\n// Query sent by React Client:\n// query { getTechItems(category: "Backend") { name popularity } }`,
+          code: `// Example GraphQL Schema definitions\ntype TechItem {\n  id: ID!\n  name: String!\n  category: String!\n  popularity: Int!\n}\n\ntype Query {\n  getTechItems(category: String): [TechItem]!\n  getTechById(id: ID!): TechItem\n}\n\n// Query sent by React Client:\n// query {\n//   getTechItems(category: "Backend") { name popularity }\n// }`,
         },
         {
           id: "ghostty",
@@ -3250,7 +3256,7 @@ herdr`,
             "Requires a Nerd Font installed in the terminal for powerline glyph rendering",
             "Tailored specifically for Claude Code CLI environments",
           ],
-          code: `# Launch the interactive ccstatusline customizer\nnpx ccstatusline@latest\n\n# Or configure Claude Code config directly (~/.claude/config.json or settings)\n# Example statusline command:\nccstatusline --theme catppuccin-mocha --powerline`,
+          code: `# Launch the interactive ccstatusline customizer\nnpx ccstatusline@latest\n\n# Or configure Claude Code config directly\n# (~/.claude/config.json or settings)\n# Example statusline command:\nccstatusline --theme catppuccin-mocha --powerline`,
         },
         {
           id: "ngrok",
@@ -3275,7 +3281,7 @@ herdr`,
             "Free tier uses ephemeral dynamic URLs and is subject to monthly bandwidth limits",
             "Persistent custom domains and advanced ingress policy routing require paid tiers",
           ],
-          code: `# Expose a local development server running on port 3000\nngrok http 3000\n\n# Expose with a static custom domain and basic authentication\nngrok http 8080 --domain=api.yourdomain.com --basic-auth="dev:secret"\n\n# Inspect and replay incoming requests via local web UI\n# Open http://localhost:4040 in your browser`,
+          code: `# Expose a local development server running on port 3000\nngrok http 3000\n\n# Expose with a static custom domain and basic authentication\nngrok http 8080 --domain=api.yourdomain.com \\\n  --basic-auth="dev:secret"\n\n# Inspect and replay incoming requests via local web UI\n# Open http://localhost:4040 in your browser`,
         },
         {
           id: "archify",
@@ -3350,7 +3356,7 @@ herdr`,
             "Commercial SaaS; the free tier caps the number of monthly tests",
             "Can be noisy on large monorepos without tuning policies and ignores",
           ],
-          code: `# Install and authenticate the Snyk CLI\nnpm install -g snyk\nsnyk auth\n\n# Scan open-source dependencies (SCA)\nsnyk test\n\n# Static analysis of your own code (SAST)\nsnyk code test\n\n# Scan a container image and IaC files\nsnyk container test node:20-alpine\nsnyk iac test ./terraform\n\n# Snapshot the project for continuous monitoring\nsnyk monitor\n\n# Our pipeline: fail on high severity and above\nsnyk test --all-projects --severity-threshold=high   # libraries with known holes\nsnyk code test --severity-threshold=high             # risky patterns in our code\nsnyk secrets test                                    # keys and passwords, where our plan includes it`,
+          code: `# Install and authenticate the Snyk CLI\nnpm install -g snyk\nsnyk auth\n\n# Scan open-source dependencies (SCA)\nsnyk test\n\n# Static analysis of your own code (SAST)\nsnyk code test\n\n# Scan a container image and IaC files\nsnyk container test node:20-alpine\nsnyk iac test ./terraform\n\n# Snapshot the project for continuous monitoring\nsnyk monitor\n\n# Our pipeline: fail on high severity and above\n# libraries with known holes\nsnyk test --all-projects --severity-threshold=high\n# risky patterns in our code\nsnyk code test --severity-threshold=high\n# keys and passwords, where our plan includes it\nsnyk secrets test`,
         },
         {
           id: "semgrep",
@@ -3375,7 +3381,7 @@ herdr`,
             "Community Edition analyses within single files; cross-file dataflow needs the paid Pro engine",
             "Pattern-based rules can produce false positives that need tuning",
           ],
-          code: `# Install the Semgrep CLI\npip install semgrep   # or: brew install semgrep\n\n# Scan the current repo with recommended rules\nsemgrep scan --config auto\n\n# Use a specific ruleset from the registry\nsemgrep scan --config p/owasp-top-ten\n\n# Custom rule: flag Python eval() calls (rules.yml)\n# rules:\n#   - id: no-eval\n#     pattern: eval(...)\n#     message: Avoid eval() on untrusted input\n#     languages: [python]\n#     severity: ERROR\nsemgrep scan --config rules.yml\n\n# Our pipeline: --error exits non-zero on findings\nsemgrep scan --config auto --error                   # standard rules\nsemgrep scan --config auto --config ./svd-rules --error   # plus our AI-mistake rules`,
+          code: `# Install the Semgrep CLI\npip install semgrep   # or: brew install semgrep\n\n# Scan the current repo with recommended rules\nsemgrep scan --config auto\n\n# Use a specific ruleset from the registry\nsemgrep scan --config p/owasp-top-ten\n\n# Custom rule: flag Python eval() calls (rules.yml)\n# rules:\n#   - id: no-eval\n#     pattern: eval(...)\n#     message: Avoid eval() on untrusted input\n#     languages: [python]\n#     severity: ERROR\nsemgrep scan --config rules.yml\n\n# Our pipeline: --error exits non-zero on findings\n# standard rules\nsemgrep scan --config auto --error\n# plus our AI-mistake rules\nsemgrep scan --config auto --config ./svd-rules --error`,
         },
         {
           id: "gitleaks",
@@ -3426,7 +3432,7 @@ herdr`,
             "Database builds for compiled languages are slow and need a working build",
             "QL has a learning curve compared with simple pattern-based rules",
           ],
-          code: `# Create a CodeQL database from the source tree\ncodeql database create codeql-db --language=python --source-root .\n\n# Run the standard security queries and write SARIF\ncodeql database analyze codeql-db \\\n  codeql/python-queries:codeql-suites/python-security-extended.qls \\\n  --format=sarif-latest --output=results.sarif\n\n# .github/workflows/codeql.yml (excerpt)\n# - uses: github/codeql-action/init@v3\n#   with:\n#     languages: python\n# - uses: github/codeql-action/analyze@v3`,
+          code: `# Create a CodeQL database from the source tree\ncodeql database create codeql-db \\\n  --language=python --source-root .\n\n# Run the standard security queries and write SARIF\ncodeql database analyze codeql-db \\\n  codeql/python-queries:codeql-suites/python-security-extended.qls \\\n  --format=sarif-latest --output=results.sarif\n\n# .github/workflows/codeql.yml (excerpt)\n# - uses: github/codeql-action/init@v3\n#   with:\n#     languages: python\n# - uses: github/codeql-action/analyze@v3`,
         },
         {
           id: "pymupdf",
@@ -3474,7 +3480,7 @@ herdr`,
             "Roughly 10x slower than PyMuPDF on plain text extraction",
             "OCR fallback requires the external Tesseract binary installed",
           ],
-          code: `import pdfplumber\nfrom pdf2image import convert_from_path\nimport pytesseract\n\ndef extract_pdf_text(path: str) -> str:\n    with pdfplumber.open(path) as pdf:\n        text = "\\n".join(page.extract_text() or "" for page in pdf.pages)\n    if text.strip():\n        return text\n    # OCR fallback for scanned PDFs\n    images = convert_from_path(path)\n    return "\\n".join(pytesseract.image_to_string(img) for img in images)`,
+          code: `import pdfplumber\nfrom pdf2image import convert_from_path\nimport pytesseract\n\ndef extract_pdf_text(path: str) -> str:\n    with pdfplumber.open(path) as pdf:\n        text = "\\n".join(\n            page.extract_text() or "" for page in pdf.pages\n        )\n    if text.strip():\n        return text\n    # OCR fallback for scanned PDFs\n    images = convert_from_path(path)\n    return "\\n".join(\n        pytesseract.image_to_string(img) for img in images\n    )`,
         },
         {
           id: "python-docx",
@@ -3618,7 +3624,7 @@ herdr`,
             "No structural parsing — content is returned as one raw string",
             "Encoding must be handled explicitly for non-UTF-8 files",
           ],
-          code: `from pathlib import Path\n\n# One-liner with pathlib\ncontent = Path("notes.md").read_text(encoding="utf-8")\n\n# Classic open() with explicit encoding + error handling\nwith open("data.txt", "r", encoding="utf-8", errors="replace") as f:\n    for line in f:\n        process(line.rstrip("\\n"))`,
+          code: `from pathlib import Path\n\n# One-liner with pathlib\ncontent = Path("notes.md").read_text(encoding="utf-8")\n\n# Classic open() with explicit encoding + error handling\nwith open(\n    "data.txt", "r", encoding="utf-8", errors="replace"\n) as f:\n    for line in f:\n        process(line.rstrip("\\n"))`,
         },
         {
           id: "mammoth",
@@ -3697,7 +3703,7 @@ herdr`,
             "Higher compute and memory footprint than lightweight regex/text-only extractors",
             "First run requires downloading ML model weights, adding initial cold-start latency",
           ],
-          code: `from docling.document_converter import DocumentConverter\n\n# Initialize the document converter\nconverter = DocumentConverter()\n\n# Convert PDF, DOCX, PPTX, XLSX, or image (local file or URL)\nresult = converter.convert("https://arxiv.org/pdf/2408.09869")\n\n# Export layout-aware structured Markdown for LLM / RAG ingestion\nmarkdown_content = result.document.export_to_markdown()\nprint(markdown_content[:500])\n\n# Access recognized tables as pandas DataFrames\nfor table in result.document.tables:\n    df = table.export_to_dataframe()\n    print(df.head())`,
+          code: `from docling.document_converter import DocumentConverter\n\n# Initialize the document converter\nconverter = DocumentConverter()\n\n# Convert PDF, DOCX, PPTX, XLSX, or image (local file or URL)\nresult = converter.convert("https://arxiv.org/pdf/2408.09869")\n\n# Export layout-aware Markdown for LLM / RAG ingestion\nmarkdown_content = result.document.export_to_markdown()\nprint(markdown_content[:500])\n\n# Access recognized tables as pandas DataFrames\nfor table in result.document.tables:\n    df = table.export_to_dataframe()\n    print(df.head())`,
         },
         {
           id: "cohere-parse",
@@ -3722,7 +3728,7 @@ herdr`,
             "Commercial, per-page priced managed model rather than open source",
             "Limited to nine major languages; no native structured JSON output",
           ],
-          code: `import base64\nimport cohere\n\nco = cohere.ClientV2(api_key="YOUR_API_KEY")\n\n# Encode a PDF, PPT or JPEG as a base64 data URI\nwith open("invoice.jpg", "rb") as f:\n    data_uri = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()\n\nresponse = co.parse(\n    model="parse-v5.0",\n    document={"type": "image_url", "image_url": data_uri},\n)\n\n# Each page comes back as Markdown (tables as HTML)\nfor page in response.pages:\n    print(page.markdown.content)`,
+          code: `import base64\nimport cohere\n\nco = cohere.ClientV2(api_key="YOUR_API_KEY")\n\n# Encode a PDF, PPT or JPEG as a base64 data URI\nwith open("invoice.jpg", "rb") as f:\n    encoded = base64.b64encode(f.read()).decode()\n    data_uri = "data:image/jpeg;base64," + encoded\n\nresponse = co.parse(\n    model="parse-v5.0",\n    document={"type": "image_url", "image_url": data_uri},\n)\n\n# Each page comes back as Markdown (tables as HTML)\nfor page in response.pages:\n    print(page.markdown.content)`,
         },
         {
           id: "pydantic-ai",
@@ -3750,7 +3756,7 @@ herdr`,
             "Validation checks an answer's shape, not whether it is true: a well-formed answer can still be wrong",
             "Fast-moving releases mean examples and pinned versions need regular checking",
           ],
-          code: `# pip install pydantic-ai\nfrom typing import Literal\n\nfrom pydantic import BaseModel, Field\nfrom pydantic_ai import Agent, RunContext\n\nclass Sentiment(BaseModel):\n    label: Literal["positive", "negative", "neutral"]\n    score: float = Field(ge=-1, le=1)\n\nagent = Agent(\n    "openai:gpt-6.1-sol",  # needs OPENAI_API_KEY\n    output_type=Sentiment,\n    instructions="Classify how customers feel about a product.",\n)\n\n@agent.tool\ndef recent_reviews(ctx: RunContext, product: str) -> list[str]:\n    """Fetch recent reviews for a product."""\n    return [f"{product} saved me hours", f"{product} just works"]\n\nresult = agent.run_sync("How do people feel about the Extract app?")\nprint(result.output.label, result.output.score)`,
+          code: `# pip install pydantic-ai\nfrom typing import Literal\n\nfrom pydantic import BaseModel, Field\nfrom pydantic_ai import Agent, RunContext\n\nclass Sentiment(BaseModel):\n    label: Literal["positive", "negative", "neutral"]\n    score: float = Field(ge=-1, le=1)\n\nagent = Agent(\n    "openai:gpt-6.1-sol",  # needs OPENAI_API_KEY\n    output_type=Sentiment,\n    instructions="Classify how customers feel about a product.",\n)\n\n@agent.tool\ndef recent_reviews(ctx: RunContext, product: str) -> list[str]:\n    """Fetch recent reviews for a product."""\n    return [\n        f"{product} saved me hours",\n        f"{product} just works",\n    ]\n\nresult = agent.run_sync(\n    "How do people feel about the Extract app?"\n)\nprint(result.output.label, result.output.score)`,
         },
         {
           id: "langchain",
@@ -3778,7 +3784,7 @@ herdr`,
             "Extra layers between your code and the model can make failures harder to trace",
             "Its MCP (Model Context Protocol) adapter namespace is still in beta, so that API may change",
           ],
-          code: `# pip install -qU langchain "langchain[openai]"\nfrom typing import Literal\n\nfrom langchain.agents import create_agent\nfrom pydantic import BaseModel, Field\n\nclass Sentiment(BaseModel):\n    label: Literal["positive", "negative", "neutral"]\n    score: float = Field(ge=-1, le=1)\n\ndef recent_reviews(product: str) -> list[str]:\n    """Fetch recent reviews for a product."""\n    return [f"{product} saved me hours", f"{product} just works"]\n\nagent = create_agent(\n    model="openai:gpt-5.5",  # needs OPENAI_API_KEY\n    tools=[recent_reviews],\n    system_prompt="Classify how customers feel about a product.",\n    response_format=Sentiment,\n)\n\nresult = agent.invoke(\n    {"messages": [{"role": "user", "content": "How do people feel about the Extract app?"}]}\n)\nprint(result["structured_response"])`,
+          code: `# pip install -qU langchain "langchain[openai]"\nfrom typing import Literal\n\nfrom langchain.agents import create_agent\nfrom pydantic import BaseModel, Field\n\nclass Sentiment(BaseModel):\n    label: Literal["positive", "negative", "neutral"]\n    score: float = Field(ge=-1, le=1)\n\ndef recent_reviews(product: str) -> list[str]:\n    """Fetch recent reviews for a product."""\n    return [\n        f"{product} saved me hours",\n        f"{product} just works",\n    ]\n\nagent = create_agent(\n    model="openai:gpt-5.5",  # needs OPENAI_API_KEY\n    tools=[recent_reviews],\n    system_prompt=(\n        "Classify how customers feel about a product."\n    ),\n    response_format=Sentiment,\n)\n\nresult = agent.invoke(\n    {"messages": [{\n        "role": "user",\n        "content": "How do people feel about the Extract app?",\n    }]}\n)\nprint(result["structured_response"])`,
         },
         {
           id: "fastmcp",
@@ -3808,7 +3814,7 @@ herdr`,
             "Interactive app output (forms, tables, charts) depends on the MCP client supporting it",
             "Managed hosting and governance features live in FastMCP Gateway, a separate paid product",
           ],
-          code: `# uv add fastmcp\nfrom fastmcp import FastMCP\n\nmcp = FastMCP("Bookshop")\n\nBOOKS = ["Dune", "Neuromancer", "Hyperion"]\n\n@mcp.tool\ndef search_books(query: str) -> list[str]:\n    """Find books by title."""\n    q = query.lower()\n    return [b for b in BOOKS if q in b.lower()]\n\nif __name__ == "__main__":\n    mcp.run(transport="http", port=8000)\n\n# Run with the CLI instead:\n#   fastmcp run server.py:mcp --transport http --port 8000\n#\n# Call it from Python:\n#   from fastmcp import Client\n#   async with Client("http://localhost:8000/mcp") as client:\n#       print(await client.call_tool("search_books", {"query": "dune"}))`,
+          code: `# uv add fastmcp\nfrom fastmcp import FastMCP\n\nmcp = FastMCP("Bookshop")\n\nBOOKS = ["Dune", "Neuromancer", "Hyperion"]\n\n@mcp.tool\ndef search_books(query: str) -> list[str]:\n    """Find books by title."""\n    q = query.lower()\n    return [b for b in BOOKS if q in b.lower()]\n\nif __name__ == "__main__":\n    mcp.run(transport="http", port=8000)\n\n# Run with the CLI instead:\n#   fastmcp run server.py:mcp --transport http --port 8000\n#\n# Call it from Python:\n#   from fastmcp import Client\n#   async with Client("http://localhost:8000/mcp") as client:\n#       print(await client.call_tool(\n#           "search_books", {"query": "dune"}))`,
         },
         {
           id: "mem0",
@@ -3832,7 +3838,7 @@ herdr`,
             "Requires vector database backend or Mem0 Platform API credentials",
             "Initial memory extraction adds minor processing latency",
           ],
-          code: `from mem0 import Memory\n\n# Initialize Mem0 with custom vector store configuration\nconfig = {\n    "vector_store": {\n        "provider": "qdrant",\n        "config": {\n            "host": "localhost",\n            "port": 6333,\n        }\n    }\n}\nm = Memory.from_config(config)\n\n# Store user memory context\nm.add("User prefers TypeScript and Vite for frontend development", user_id="alex")\n\n# Search memory relevant to query\nresults = m.search("What is Alex's preferred tech stack?", user_id="alex")\nprint(results)`,
+          code: `from mem0 import Memory\n\n# Initialize Mem0 with custom vector store configuration\nconfig = {\n    "vector_store": {\n        "provider": "qdrant",\n        "config": {\n            "host": "localhost",\n            "port": 6333,\n        }\n    }\n}\nm = Memory.from_config(config)\n\n# Store user memory context\nm.add(\n    "User prefers TypeScript and Vite for frontend development",\n    user_id="alex",\n)\n\n# Search memory relevant to query\nresults = m.search(\n    "What is Alex's preferred tech stack?", user_id="alex"\n)\nprint(results)`,
         },
         {
           id: "hindsight",
@@ -3857,7 +3863,7 @@ herdr`,
             "Requires an LLM provider for fact extraction during retain operations",
             "Self-hosted mode needs PostgreSQL + pgvector for production workloads",
           ],
-          code: `from hindsight_client import Hindsight\n\nclient = Hindsight(base_url="http://localhost:8888")\n\n# Retain: store information into agent memory\nclient.retain(\n    bank_id="my-bank",\n    content="Alice got promoted to senior engineer",\n    context="career update",\n)\n\n# Recall: retrieve relevant memories (semantic + keyword + graph + temporal)\nresults = client.recall(bank_id="my-bank", query="What does Alice do?")\nprint(results)\n\n# Reflect: deep analysis — form new connections between memories\nresponse = client.reflect(bank_id="my-bank", query="What should I know about Alice?")`,
+          code: `from hindsight_client import Hindsight\n\nclient = Hindsight(base_url="http://localhost:8888")\n\n# Retain: store information into agent memory\nclient.retain(\n    bank_id="my-bank",\n    content="Alice got promoted to senior engineer",\n    context="career update",\n)\n\n# Recall: retrieve relevant memories\n# (semantic + keyword + graph + temporal)\nresults = client.recall(\n    bank_id="my-bank", query="What does Alice do?"\n)\nprint(results)\n\n# Reflect: deep analysis — form new connections between memories\nresponse = client.reflect(\n    bank_id="my-bank", query="What should I know about Alice?"\n)`,
         },
         {
           id: "openrag",
@@ -3872,6 +3878,20 @@ herdr`,
             "IBM's open-source RAG distribution: Langflow, OpenSearch and Docling packaged as one platform you start with a single command.",
           description:
             "OpenRAG is an open-source (Apache 2.0) Retrieval-Augmented Generation platform from the Langflow team at IBM. It bundles three projects into one install: Docling parses documents, OpenSearch stores the vectors and runs semantic search, and Langflow runs the ingestion and retrieval flows, which you can open and edit in its drag-and-drop builder. A FastAPI backend and a Next.js chat UI sit on top, and the platform exposes a REST API, Python and TypeScript SDKs, and a built-in MCP server so agents can query the knowledge base.",
+          steps: [
+            {
+              title: "Ingest with Docling",
+              text: "Upload documents of any format. Docling intelligently parses and structures your content for optimal retrieval.",
+            },
+            {
+              title: "Retrieve via OpenSearch",
+              text: "Documents are vectorized and stored in OpenSearch with advanced indexing for fast semantic search.",
+            },
+            {
+              title: "Orchestrate with Langflow",
+              text: "Build complex RAG workflows with visual drag-and-drop interface. Add re-ranking, filtering, and custom logic.",
+            },
+          ],
           whyPopular:
             "A working RAG stack usually means wiring a parser, a vector store, an embedding model, a retriever and a chat front end by hand, then keeping them in step. OpenRAG ships that whole stack pre-assembled: one uvx command pulls the containers and starts the services, and you change the pipeline in Langflow instead of in glue code. Because each part is an established open-source project, teams can grow it into production without swapping components.",
           pros: [
@@ -3887,7 +3907,7 @@ herdr`,
             "Runs several heavy services (OpenSearch, Langflow), so it uses far more memory than a library-only RAG setup",
             "The quickstart assumes OpenAI; other model providers need the longer install path",
           ],
-          code: `# Start the platform (installs dependencies, incl. Docker/Podman, as needed)\n#   mkdir openrag-workspace && cd openrag-workspace\n#   uvx --python 3.13 openrag\n\n# pip install openrag-sdk\nimport asyncio\nfrom openrag_sdk import OpenRAGClient\n\nasync def main():\n    async with OpenRAGClient() as client:\n        response = await client.chat.create(message="What is RAG?")\n        print(response.response)\n\nif __name__ == "__main__":\n    asyncio.run(main())`,
+          code: `# Start the platform (installs Docker/Podman etc. as needed)\n#   mkdir openrag-workspace && cd openrag-workspace\n#   uvx --python 3.13 openrag\n\n# pip install openrag-sdk\nimport asyncio\n\nfrom openrag_sdk import OpenRAGClient, SearchFilters\n\n\nasync def main():\n    async with OpenRAGClient() as client:\n        # 1. Ingest with Docling: parse and structure the file\n        ingest = await client.documents.ingest(\n            file_path="./report.pdf"\n        )\n        print(ingest.status)\n\n        # 2. Retrieve via OpenSearch: semantic search\n        hits = await client.search.query(\n            "quarterly revenue",\n            # Optional: search only report.pdf. Without this,\n            # all ingested documents are searched. The chat\n            # call in step 3 does not use this filter.\n            filters=SearchFilters(data_sources=["report.pdf"]),\n            limit=5,\n        )\n        for hit in hits.results:\n            print(hit.filename, hit.score, hit.text[:100])\n\n        # 3. Orchestrate with Langflow: chat runs the retrieval\n        #    flow (add re-ranking or custom logic in Langflow)\n        answer = await client.chat.create(\n            message="Summarize the revenue trends"\n        )\n        print(answer.response)\n\n\nif __name__ == "__main__":\n    asyncio.run(main())`,
         },
         {
           id: "serpapi",
@@ -3911,7 +3931,7 @@ herdr`,
             "Paid per search \u2014 costs scale directly with query volume",
             "External dependency: latency and availability sit outside your infrastructure",
           ],
-          code: `import os\nfrom serpapi import GoogleSearch\n\nparams = {\n    "engine": "google",\n    "q": "best vector database 2025",\n    "location": "Austin, Texas",\n    "hl": "en",\n    "gl": "us",\n    "api_key": os.environ["SERPAPI_API_KEY"],\n}\n\nresults = GoogleSearch(params).get_dict()\n\nfor r in results.get("organic_results", []):\n    print(r["position"], r["title"], r["link"])\n\n# Grounding context for an LLM prompt\ncontext = "\\n".join(r["snippet"] for r in results["organic_results"][:5])`,
+          code: `import os\nfrom serpapi import GoogleSearch\n\nparams = {\n    "engine": "google",\n    "q": "best vector database 2025",\n    "location": "Austin, Texas",\n    "hl": "en",\n    "gl": "us",\n    "api_key": os.environ["SERPAPI_API_KEY"],\n}\n\nresults = GoogleSearch(params).get_dict()\n\nfor r in results.get("organic_results", []):\n    print(r["position"], r["title"], r["link"])\n\n# Grounding context for an LLM prompt\ncontext = "\\n".join(\n    r["snippet"] for r in results["organic_results"][:5]\n)`,
         },
         {
           id: "ragas",
@@ -3938,7 +3958,7 @@ herdr`,
             "LLM-as-a-judge evaluations consume model API tokens and add evaluation latency",
             "Evaluator LLMs can display stochastic scoring variability across prompt iterations",
           ],
-          code: `from datasets import Dataset\nfrom ragas import evaluate\nfrom ragas.metrics import (\n    faithfulness,\n    answer_relevance,\n    context_precision,\n    context_recall,\n)\n\n# Prepare evaluation dataset from RAG traces (e.g. traced with Langfuse)\neval_dataset = Dataset.from_dict({\n    "question": ["What is Ragas?"],\n    "answer": ["Ragas is an evaluation framework for RAG pipelines."],\n    "contexts": [["Ragas provides metric tools to evaluate RAG pipelines component-wise."]],\n    "ground_truth": ["Ragas is a framework for evaluating RAG applications."],\n})\n\n# Evaluate retrieval and generation metrics\nresults = evaluate(\n    dataset=eval_dataset,\n    metrics=[faithfulness, answer_relevance, context_precision, context_recall],\n)\n\nprint(results.to_pandas())\n# Export or stream scores to Langfuse for continuous observability`,
+          code: `from datasets import Dataset\nfrom ragas import evaluate\nfrom ragas.metrics import (\n    faithfulness,\n    answer_relevance,\n    context_precision,\n    context_recall,\n)\n\n# Prepare evaluation dataset from RAG traces\n# (e.g. traced with Langfuse)\neval_dataset = Dataset.from_dict({\n    "question": ["What is Ragas?"],\n    "answer": [\n        "Ragas is an evaluation framework for RAG pipelines."\n    ],\n    "contexts": [[\n        "Ragas provides metric tools to evaluate RAG pipelines "\n        "component-wise."\n    ]],\n    "ground_truth": [\n        "Ragas is a framework for evaluating RAG applications."\n    ],\n})\n\n# Evaluate retrieval and generation metrics\nresults = evaluate(\n    dataset=eval_dataset,\n    metrics=[\n        faithfulness,\n        answer_relevance,\n        context_precision,\n        context_recall,\n    ],\n)\n\nprint(results.to_pandas())\n# Export or stream scores to Langfuse for observability`,
         },
         {
           id: "microsoft-iq",
@@ -3965,7 +3985,7 @@ herdr`,
             "Several pieces (Fabric ontology, parts of Foundry IQ) are still in preview",
             "Deepest value assumes a Microsoft 365, Fabric and Azure estate",
           ],
-          code: `# One retrieval call that draws on two IQs at once:\n# a Foundry IQ knowledge base with a Work IQ knowledge source.\n# pip install azure-search-documents azure-identity\nfrom azure.identity import DefaultAzureCredential\nfrom azure.search.documents.knowledgebases import KnowledgeBaseRetrievalClient\nfrom azure.search.documents.knowledgebases.models import (\n    KnowledgeBaseRetrievalRequest,\n    KnowledgeRetrievalSemanticIntent,\n    WorkIQKnowledgeSourceParams,\n)\n\nrequest = KnowledgeBaseRetrievalRequest(\n    intents=[KnowledgeRetrievalSemanticIntent(search="Find my project status.")],\n    knowledge_source_params=[\n        WorkIQKnowledgeSourceParams(\n            knowledge_source_name="my-workiq-ks",\n            include_references=True,\n        )\n    ],\n    include_activity=True,\n)\n\nwith KnowledgeBaseRetrievalClient(\n    "https://<search-service>.search.windows.net",\n    DefaultAzureCredential(),\n    knowledge_base_name="my-kb",\n) as client:\n    # The user's token lets Work IQ return only what they may see\n    response = client.retrieve(\n        request, query_work_iq_source_authorization="<user-assertion>"\n    )\n\nprint(response)`,
+          code: `# One retrieval call that draws on two IQs at once:\n# a Foundry IQ knowledge base with a Work IQ knowledge source.\n# pip install azure-search-documents azure-identity\nfrom azure.identity import DefaultAzureCredential\nfrom azure.search.documents.knowledgebases import (\n    KnowledgeBaseRetrievalClient,\n)\nfrom azure.search.documents.knowledgebases.models import (\n    KnowledgeBaseRetrievalRequest,\n    KnowledgeRetrievalSemanticIntent,\n    WorkIQKnowledgeSourceParams,\n)\n\nrequest = KnowledgeBaseRetrievalRequest(\n    intents=[\n        KnowledgeRetrievalSemanticIntent(\n            search="Find my project status."\n        )\n    ],\n    knowledge_source_params=[\n        WorkIQKnowledgeSourceParams(\n            knowledge_source_name="my-workiq-ks",\n            include_references=True,\n        )\n    ],\n    include_activity=True,\n)\n\nwith KnowledgeBaseRetrievalClient(\n    "https://<search-service>.search.windows.net",\n    DefaultAzureCredential(),\n    knowledge_base_name="my-kb",\n) as client:\n    # The user's token limits Work IQ to what they may see\n    response = client.retrieve(\n        request,\n        query_work_iq_source_authorization="<user-assertion>",\n    )\n\nprint(response)`,
         },
         {
           id: "work-iq",
@@ -3993,7 +4013,7 @@ herdr`,
             "Billed in Copilot Credits through a Copilot Studio usage plan tied to an Azure subscription",
             "Proprietary; the GitHub repo is for issues and feedback, not source code",
           ],
-          code: `# npm install -g @microsoft/workiq   (Node.js required)\nworkiq accept-eula\n\n# Ask from the terminal\nworkiq ask -q "What requirements did Sarah share about the portal login?"\n\n# Or run it as an MCP server for a coding assistant\nnpx -y @microsoft/workiq mcp\n\n# MCP client config (e.g. VS Code):\n# {\n#   "workiq": {\n#     "command": "npx",\n#     "args": ["-y", "@microsoft/workiq", "mcp"],\n#     "tools": ["*"]\n#   }\n# }`,
+          code: `# npm install -g @microsoft/workiq   (Node.js required)\nworkiq accept-eula\n\n# Ask from the terminal\nworkiq ask \\\n  -q "What requirements did Sarah share about the portal login?"\n\n# Or run it as an MCP server for a coding assistant\nnpx -y @microsoft/workiq mcp\n\n# MCP client config (e.g. VS Code):\n# {\n#   "workiq": {\n#     "command": "npx",\n#     "args": ["-y", "@microsoft/workiq", "mcp"],\n#     "tools": ["*"]\n#   }\n# }`,
         },
         {
           id: "fabric-iq",
@@ -4020,7 +4040,7 @@ herdr`,
             "Ontology, graph and the IQ workload are still in preview",
             "Modelling an ontology is real design work that needs domain experts",
           ],
-          code: `// npm install @azure/ai-projects @azure/identity\n// Attach Fabric IQ to a Foundry agent through a toolbox.\nconst { DefaultAzureCredential } = require("@azure/identity");\nconst { AIProjectClient } = require("@azure/ai-projects");\n\nconst projectEndpoint = process.env.FOUNDRY_PROJECT_ENDPOINT;\n\nasync function main() {\n  const project = new AIProjectClient(projectEndpoint, new DefaultAzureCredential());\n\n  const toolbox = await project.toolboxes.createVersion(\n    "fabric-iq-toolbox",\n    [\n      {\n        type: "fabric_iq_preview",\n        project_connection_id: process.env.FABRIC_IQ_PROJECT_CONNECTION_ID,\n        server_label: "fabric-iq",\n        server_url: process.env.FABRIC_IQ_SERVER_URL,\n      },\n    ],\n    { description: "Toolbox with the Fabric IQ tool" },\n  );\n\n  // Any agent can now call Fabric IQ through this MCP URL\n  console.log(\n    projectEndpoint + "/toolboxes/" + toolbox.name +\n      "/versions/" + toolbox.version + "/mcp?api-version=v1",\n  );\n}\n\nmain();\n\n// Or point an MCP client straight at the hosted server:\n// { "type": "http", "url": "https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq" }`,
+          code: `// npm install @azure/ai-projects @azure/identity\n// Attach Fabric IQ to a Foundry agent through a toolbox.\nconst { DefaultAzureCredential } = require("@azure/identity");\nconst { AIProjectClient } = require("@azure/ai-projects");\n\nconst projectEndpoint = process.env.FOUNDRY_PROJECT_ENDPOINT;\n\nasync function main() {\n  const project = new AIProjectClient(\n    projectEndpoint, new DefaultAzureCredential()\n  );\n\n  const toolbox = await project.toolboxes.createVersion(\n    "fabric-iq-toolbox",\n    [\n      {\n        type: "fabric_iq_preview",\n        project_connection_id:\n          process.env.FABRIC_IQ_PROJECT_CONNECTION_ID,\n        server_label: "fabric-iq",\n        server_url: process.env.FABRIC_IQ_SERVER_URL,\n      },\n    ],\n    { description: "Toolbox with the Fabric IQ tool" },\n  );\n\n  // Any agent can now call Fabric IQ through this MCP URL\n  console.log(\n    projectEndpoint + "/toolboxes/" + toolbox.name +\n      "/versions/" + toolbox.version + "/mcp?api-version=v1",\n  );\n}\n\nmain();\n\n// Or point an MCP client straight at the hosted server:\n// { "type": "http",\n//   "url":\n//   "https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq" }`,
         },
         {
           id: "foundry-iq",
@@ -4048,7 +4068,7 @@ herdr`,
             "Query planning adds LLM cost and latency on top of search",
             "Private networking must be set up separately for each dependency, not just the agent link",
           ],
-          code: `# pip install azure-search-documents azure-identity\nfrom azure.identity import DefaultAzureCredential\nfrom azure.search.documents.knowledgebases import KnowledgeBaseRetrievalClient\nfrom azure.search.documents.knowledgebases.models import (\n    KnowledgeBaseMessage,\n    KnowledgeBaseMessageTextContent,\n    KnowledgeBaseRetrievalRequest,\n    KnowledgeRetrievalLowReasoningEffort,\n)\n\nclient = KnowledgeBaseRetrievalClient(\n    endpoint="https://<search-service>.search.windows.net",\n    credential=DefaultAzureCredential(),\n    knowledge_base_name="policies-kb",\n)\n\nrequest = KnowledgeBaseRetrievalRequest(\n    messages=[\n        KnowledgeBaseMessage(\n            role="user",\n            content=[KnowledgeBaseMessageTextContent(text="Which policy applies to returns?")],\n        )\n    ],\n    retrieval_reasoning_effort=KnowledgeRetrievalLowReasoningEffort(),\n    output_mode="answerSynthesis",  # or "extractiveData"\n)\n\nresult = client.retrieve(retrieval_request=request)\nprint(result)\n\n# Agents can call the same knowledge base over MCP:\n#   {search-endpoint}/knowledgebases/policies-kb/mcp?api-version=2026-11-01-preview`,
+          code: `# pip install azure-search-documents azure-identity\nfrom azure.identity import DefaultAzureCredential\nfrom azure.search.documents.knowledgebases import (\n    KnowledgeBaseRetrievalClient,\n)\nfrom azure.search.documents.knowledgebases.models import (\n    KnowledgeBaseMessage,\n    KnowledgeBaseMessageTextContent,\n    KnowledgeBaseRetrievalRequest,\n    KnowledgeRetrievalLowReasoningEffort,\n)\n\nclient = KnowledgeBaseRetrievalClient(\n    endpoint="https://<search-service>.search.windows.net",\n    credential=DefaultAzureCredential(),\n    knowledge_base_name="policies-kb",\n)\n\nrequest = KnowledgeBaseRetrievalRequest(\n    messages=[\n        KnowledgeBaseMessage(\n            role="user",\n            content=[\n                KnowledgeBaseMessageTextContent(\n                    text="Which policy applies to returns?"\n                )\n            ],\n        )\n    ],\n    retrieval_reasoning_effort=\n        KnowledgeRetrievalLowReasoningEffort(),\n    output_mode="answerSynthesis",  # or "extractiveData"\n)\n\nresult = client.retrieve(retrieval_request=request)\nprint(result)\n\n# Agents can call the same knowledge base over MCP:\n#   {search-endpoint}/knowledgebases/policies-kb/mcp\n#       ?api-version=2026-11-01-preview`,
         },
         {
           id: "web-iq",
@@ -4077,7 +4097,7 @@ herdr`,
             "Retrieved pages are untrusted input; prompt-injection defence is left to your app",
             "Full-document formats and Commerce APIs need extra access",
           ],
-          code: `# pip install webiq==1.2.1   (Python 3.11+)\nimport os\nfrom webiq import WebIQClient\nfrom webiq.types import ContentFormat\n\nwith WebIQClient(api_key=os.environ["WEBIQ_API_KEY"]) as client:\n    results = client.web.search(\n        "latest developments in retrieval augmented generation",\n        max_results=10,\n        content_format=ContentFormat.passage,  # query-focused passages\n        max_length=3000,\n    )\n    for r in results.webResults or []:\n        print(r.title, r.url)\n\n    # Evidence with citations, sources chosen for you\n    evidence = client.auto.search(\n        "What changed in EU AI Act guidance this month?",\n        max_citations=5,\n        timeout=60.0,\n    )\n    for item in evidence.results or []:\n        print(item.evidence, [c.url for c in item.citations or []])`,
+          code: `# pip install webiq==1.2.1   (Python 3.11+)\nimport os\nfrom webiq import WebIQClient\nfrom webiq.types import ContentFormat\n\nwith WebIQClient(api_key=os.environ["WEBIQ_API_KEY"]) as client:\n    results = client.web.search(\n        "latest developments in retrieval augmented generation",\n        max_results=10,\n        # query-focused passages\n        content_format=ContentFormat.passage,\n        max_length=3000,\n    )\n    for r in results.webResults or []:\n        print(r.title, r.url)\n\n    # Evidence with citations, sources chosen for you\n    evidence = client.auto.search(\n        "What changed in EU AI Act guidance this month?",\n        max_citations=5,\n        timeout=60.0,\n    )\n    for item in evidence.results or []:\n        urls = [c.url for c in item.citations or []]\n        print(item.evidence, urls)`,
         },
         {
           id: "agent-365",
@@ -4107,7 +4127,7 @@ herdr`,
             "Easy to confuse with the separate Microsoft 365 Agents SDK",
             "Observability moved from the original SDK to the Microsoft OpenTelemetry Distro",
           ],
-          code: `# pip install microsoft-agents-a365-tooling \\\n#   microsoft-agents-a365-tooling-extensions-azureaifoundry\n# Give an existing Foundry agent the MCP tools an admin approved in Agent 365.\nfrom microsoft.agents.a365.tooling import McpToolServerConfigurationService\nfrom microsoft.agents.a365.tooling.extensions.azureaifoundry import (\n    McpToolRegistrationService,\n)\n\nasync def wire_up(project_client, agent_id, agentic_app_id, token):\n    # Which governed MCP servers (Mail, Calendar, SharePoint...) may this agent use?\n    config = McpToolServerConfigurationService()\n    servers = await config.list_tool_servers(agentic_app_id, token)\n    print(servers)\n\n    # Register them on the agent; calls go through the Agent 365 tooling gateway\n    McpToolRegistrationService().add_tool_servers_to_agent(\n        project_client, agent_id, token\n    )\n\n# Scaffold, deploy and publish with the Agent 365 CLI (a365).`,
+          code: `# pip install microsoft-agents-a365-tooling \\\n#   microsoft-agents-a365-tooling-extensions-azureaifoundry\n# Give an existing Foundry agent the MCP tools\n# an admin approved in Agent 365.\nfrom microsoft.agents.a365.tooling import (\n    McpToolServerConfigurationService,\n)\nfrom microsoft.agents.a365.tooling.extensions.azureaifoundry \\\n    import (\n    McpToolRegistrationService,\n)\n\nasync def wire_up(\n    project_client, agent_id, agentic_app_id, token\n):\n    # Which governed MCP servers (Mail, Calendar,\n    # SharePoint...) may this agent use?\n    config = McpToolServerConfigurationService()\n    servers = await config.list_tool_servers(\n        agentic_app_id, token\n    )\n    print(servers)\n\n    # Register them on the agent; calls go through\n    # the Agent 365 tooling gateway\n    McpToolRegistrationService().add_tool_servers_to_agent(\n        project_client, agent_id, token\n    )\n\n# Scaffold, deploy and publish with the Agent 365 CLI (a365).`,
         },
         {
           id: "agent-framework",
@@ -4136,7 +4156,7 @@ herdr`,
             "Go port lacks declarative agents, CodeAct and functional workflows",
             "Richest hosting, evaluation and observability story assumes Azure and Foundry",
           ],
-          code: `# pip install agent-framework\nimport asyncio\nimport os\nfrom typing import Annotated\n\nfrom agent_framework import Agent\nfrom agent_framework.foundry import FoundryChatClient\nfrom azure.identity import AzureCliCredential\n\ndef get_weather(city: Annotated[str, "City name"]) -> str:\n    """Get the current weather for a city."""\n    return f"It is sunny and 22°C in {city}."\n\nagent = Agent(\n    client=FoundryChatClient(\n        project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],\n        model=os.environ["FOUNDRY_MODEL"],\n        credential=AzureCliCredential(),\n    ),\n    name="WeatherAgent",\n    instructions="You are a helpful assistant.",\n    tools=[get_weather],\n)\n\nasync def main():\n    result = await agent.run("Should I bring an umbrella in Bengaluru?")\n    print(result.text)\n\nasyncio.run(main())`,
+          code: `# pip install agent-framework\nimport asyncio\nimport os\nfrom typing import Annotated\n\nfrom agent_framework import Agent\nfrom agent_framework.foundry import FoundryChatClient\nfrom azure.identity import AzureCliCredential\n\ndef get_weather(city: Annotated[str, "City name"]) -> str:\n    """Get the current weather for a city."""\n    return f"It is sunny and 22°C in {city}."\n\nagent = Agent(\n    client=FoundryChatClient(\n        project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],\n        model=os.environ["FOUNDRY_MODEL"],\n        credential=AzureCliCredential(),\n    ),\n    name="WeatherAgent",\n    instructions="You are a helpful assistant.",\n    tools=[get_weather],\n)\n\nasync def main():\n    result = await agent.run(\n        "Should I bring an umbrella in Bengaluru?"\n    )\n    print(result.text)\n\nasyncio.run(main())`,
         },
       ];
 
@@ -4246,8 +4266,9 @@ herdr`,
 
       function langOf(item) {
         if (item.id === "postgresql") return "sql";
+        if (item.id === "tailwindcss") return "html";
         if (["nextjs", "zustand", "material-ui"].includes(item.id)) return "ts";
-        if (["ghostty", "herdr", "ccstatusline", "ngrok", "archify", "work-iq"].includes(item.id)) return "sh";
+        if (["ghostty", "herdr", "ccstatusline", "ngrok", "archify", "work-iq", "snyk", "semgrep", "gitleaks", "codeql"].includes(item.id)) return "sh";
         if (
           /^from\s+[\w.]+\s+import\s/m.test(item.code) ||
           /^import\s+[\w.]+\s*$/m.test(item.code) ||
@@ -4284,9 +4305,12 @@ herdr`,
           } else if (rest.startsWith(lineComment)) {
             const end = code.indexOf("\n", i);
             toks.push([end === -1 ? rest : code.slice(i, end), "tc"]);
+          } else if (lang === "html" && (m = /^"[^"]*"/.exec(rest))) {
+            // markup attribute values may wrap across lines
+            toks.push([m[0], "ts"]);
           } else if (
             (m =
-              /^(`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/.exec(rest))
+              /^(`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/.exec(rest))
           ) {
             toks.push([m[0], "ts"]);
           } else if ((m = /^\d[\d_]*(?:\.\d+)?/.exec(rest))) {
@@ -4301,7 +4325,7 @@ herdr`,
             toks.push([w, cls]);
           } else if ((m = /^\s+/.exec(rest))) {
             toks.push([m[0], ""]);
-          } else if ((m = /^[^\s\w$]+/.exec(rest))) {
+          } else if ((m = /^[^\s\w$"'`]+/.exec(rest))) {
             toks.push([m[0], "tp"]);
           } else {
             toks.push([rest[0], ""]);
@@ -4741,7 +4765,7 @@ herdr`,
         const html =
           '<div class="man-rule"><span>' +
           tag +
-          "</span><span>StackSync Directory</span><span>" +
+          "</span><span>TechStackIndex500 Directory</span><span>" +
           tag +
           "</span></div>" +
           manSection(
@@ -4756,6 +4780,23 @@ herdr`,
           ) +
           manSection("SYNOPSIS", '<p class="lead">' + esc(item.highlight) + "</p>") +
           manSection("DESCRIPTION", "<p>" + esc(item.description) + "</p>") +
+          (item.steps
+            ? manSection(
+                "HOW IT WORKS",
+                item.steps
+                  .map(
+                    (st, i) =>
+                      '<div class="man-item"><span class="g">' +
+                      (i + 1) +
+                      ".</span><span><b>" +
+                      esc(st.title) +
+                      "</b><br>" +
+                      esc(st.text) +
+                      "</span></div>",
+                  )
+                  .join(""),
+              )
+            : "") +
           (item.figure
             ? manSection(
                 "ARCHITECTURE",
@@ -4841,7 +4882,7 @@ herdr`,
                   "</p>"
                 : ""),
           ) +
-          '<div class="man-rule"><span>StackSync</span><span>2026</span><span>' +
+          '<div class="man-rule"><span>TechStackIndex500</span><span>2026</span><span>' +
           tag +
           "</span></div>";
 
@@ -5014,7 +5055,7 @@ herdr`,
         openPane(
           "keys",
           "keys(1)",
-          '<div class="man-rule"><span>KEYS(1)</span><span>StackSync Directory</span><span>KEYS(1)</span></div>' +
+          '<div class="man-rule"><span>KEYS(1)</span><span>TechStackIndex500 Directory</span><span>KEYS(1)</span></div>' +
             manSection(
               "NAME",
               "<p><b>keys</b> — everything the console does without the mouse</p>",
@@ -5395,7 +5436,7 @@ herdr`,
           "</dd></div>";
 
         const html =
-          '<div class="man-rule"><span>ANALYZE(1)</span><span>StackSync Directory</span><span>ANALYZE(1)</span></div>' +
+          '<div class="man-rule"><span>ANALYZE(1)</span><span>TechStackIndex500 Directory</span><span>ANALYZE(1)</span></div>' +
           '<div class="an-top"><div class="an-score"><div class="n">' +
           score +
           '</div><span class="l">score</span><div class="an-meter"><i style="background-size:24ch 100%">' +
